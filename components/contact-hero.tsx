@@ -127,7 +127,7 @@ export function ContactHero({
             <div className="mt-6 pt-6 border-t border-[color:var(--line)] flex flex-wrap items-center gap-x-8 gap-y-3">
               <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-[color:var(--accent-strong)]" />
-                <span className="text-xs font-semibold text-[color:var(--ink)]">Tue-Sat 5PM-7PM • Sun 9AM-2PM</span>
+                <span className="text-xs font-semibold text-[color:var(--ink)]">Tue-Fri 5PM-7PM • Sat 3PM-7PM • Sun 9AM-2PM</span>
               </div>
               <ActionLink 
                 href={siteSettings.googleMapsUrl} 

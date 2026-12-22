@@ -76,8 +76,15 @@ export type FeaturedReview = {
  * Days: 0 = Sunday to 6 = Saturday. Hours use the 24-hour clock. Update serviceHours below to match.
  */
 export const openingSchedule = [
-  { days: [2, 3, 4, 5, 6], open: 17, close: 19 },
+  { days: [2, 3, 4, 5], open: 17, close: 19 },
+  { days: [6], open: 15, close: 19 },
   { days: [0], open: 9, close: 14 }
+];
+
+/** Holidays when the clinic is shut on a normal open day (year-month-day). Add new dates here. */
+export const closedDates = [
+  "2026-12-24", // Unduwap Full Moon Poya Day
+  "2026-12-25" // Christmas Day
 ];
 
 export const siteSettings: SiteSettings = {
@@ -97,7 +104,8 @@ export const siteSettings: SiteSettings = {
   ],
   registrationYear: 2026,
   serviceHours: [
-    { label: "Tuesday to Saturday", value: "5:00 PM – 7:00 PM" },
+    { label: "Tuesday to Friday", value: "5:00 PM – 7:00 PM" },
+    { label: "Saturday", value: "3:00 PM – 7:00 PM" },
     { label: "Sunday", value: "9:00 AM – 2:00 PM" },
     { label: "Monday", value: "Closed" }
   ],

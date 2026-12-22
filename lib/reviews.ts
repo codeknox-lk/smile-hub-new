@@ -40,80 +40,64 @@ const fallbackSnapshot: ReviewSnapshot = {
   ]
 };
 
+type GooglePlace = {
+  rating?: number;
+  userRatingCount?: number;
+  googleMapsUri?: string;
+  reviews?: Array<{
+    authorAttribution?: { displayName?: string; uri?: string; photoUri?: string };
+    rating?: number;
+    relativePublishTimeDescription?: string;
+    googleMapsUri?: string;
+    text?: { text?: string };
+  }>;
+};
+
+const REFRESH_SECONDS = 6 * 60 * 60;
+
+/** Throws when Google fails, so the cache keeps the last good answer instead of storing a failure. */
 async function fetchLiveReviewSnapshot(): Promise<ReviewSnapshot> {
-  const apiKey = process.env.GOOGLE_PLACES_API_KEY;
-  const placeId = process.env.GOOGLE_PLACE_ID;
+  const response = await fetch(`https://places.googleapis.com/v1/places/${process.env.GOOGLE_PLACE_ID}`, {
+    headers: {
+      "X-Goog-Api-Key": process.env.GOOGLE_PLACES_API_KEY ?? "",
+      "X-Goog-FieldMask": "rating,userRatingCount,googleMapsUri,reviews"
+    },
+    cache: "no-store"
+  });
+  if (!response.ok) throw new Error(`Google reviews request failed: ${response.status}`);
 
-  if (!apiKey || !placeId) {
-    return fallbackSnapshot;
-  }
+  const place = (await response.json()) as GooglePlace;
+  const reviews = (place.reviews ?? [])
+    .filter((r) => r.text?.text?.trim() && r.rating)
+    .map((r) => ({
+      author: r.authorAttribution?.displayName || "Google user",
+      authorMeta: "Google review",
+      authorPhoto: r.authorAttribution?.photoUri,
+      rating: r.rating as number,
+      relativeTime: r.relativePublishTimeDescription ?? "",
+      text: r.text?.text?.trim() ?? "",
+      sourceUrl: r.googleMapsUri || r.authorAttribution?.uri || place.googleMapsUri || fallbackSnapshot.googleMapsUrl
+    }));
 
+  return {
+    rating: place.rating ?? fallbackSnapshot.rating,
+    reviewCount: place.userRatingCount ?? fallbackSnapshot.reviewCount,
+    googleMapsUrl: place.googleMapsUri ?? fallbackSnapshot.googleMapsUrl,
+    featuredReviews: reviews.length ? reviews : fallbackSnapshot.featuredReviews,
+    lastUpdated: new Date().toISOString(),
+    source: "live"
+  };
+}
+
+const getCachedLiveSnapshot = unstable_cache(fetchLiveReviewSnapshot, ["reviews_v6"], { revalidate: REFRESH_SECONDS });
+
+export async function getReviewSnapshot(): Promise<ReviewSnapshot> {
+  if (!process.env.GOOGLE_PLACES_API_KEY || !process.env.GOOGLE_PLACE_ID) return fallbackSnapshot;
   try {
-    const response = await fetch(
-      `https://places.googleapis.com/v1/places/${placeId}`,
-      {
-        headers: {
-          "X-Goog-Api-Key": apiKey,
-          "X-Goog-FieldMask": "displayName,rating,userRatingCount,googleMapsUri,reviews"
-        },
-        next: {
-          revalidate: 60 * 60 * 24 // Every 24 hours
-        }
-      }
-    );
-
-    if (!response.ok) {
-      // Shows in the Vercel logs, so a rejected key is not mistaken for a missing one.
-      console.error(`Google reviews request failed: ${response.status}`);
-      return fallbackSnapshot;
-    }
-
-    const place = (await response.json()) as {
-      rating?: number;
-      userRatingCount?: number;
-      googleMapsUri?: string;
-      reviews?: Array<{
-        authorAttribution?: {
-          displayName?: string;
-          uri?: string;
-          photoUri?: string;
-        };
-        rating?: number;
-        relativePublishTimeDescription?: string;
-        text?: { text?: string };
-      }>;
-    };
-
-    let liveReviews = fallbackSnapshot.featuredReviews;
-    if (place.reviews && place.reviews.length > 0) {
-      liveReviews = place.reviews
-        .map((r) => ({
-          author: r.authorAttribution?.displayName || "Google Reviewer",
-          authorMeta: "Google User",
-          authorPhoto: r.authorAttribution?.photoUri,
-          rating: r.rating || 5,
-          relativeTime: r.relativePublishTimeDescription || "Recent",
-          text: r.text?.text || "",
-          sourceUrl: r.authorAttribution?.uri || fallbackSnapshot.googleMapsUrl
-        }))
-        .filter((r) => r.text.length > 0);
-    }
-
-    return {
-      ...fallbackSnapshot,
-      rating: place.rating ?? fallbackSnapshot.rating,
-      reviewCount: place.userRatingCount ?? fallbackSnapshot.reviewCount,
-      googleMapsUrl: place.googleMapsUri ?? fallbackSnapshot.googleMapsUrl,
-      featuredReviews: liveReviews,
-      lastUpdated: new Date().toISOString(),
-      source: "live"
-    };
-  } catch {
+    return await getCachedLiveSnapshot();
+  } catch (error) {
+    // Visible in the Vercel logs, so a rejected key is not mistaken for a missing one.
+    console.error(error instanceof Error ? error.message : "Google reviews request failed");
     return fallbackSnapshot;
   }
 }
-
-export const getReviewSnapshot = unstable_cache(fetchLiveReviewSnapshot, ["reviews_v5"], {
-  revalidate: 3600 // Refresh every 1 hour from Google Places API
-});
-

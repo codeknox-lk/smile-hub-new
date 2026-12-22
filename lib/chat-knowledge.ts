@@ -1,4 +1,4 @@
-import { siteSettings, treatments, faqItems } from "@/data/site";
+import { closedDates, siteSettings, treatments, faqItems } from "@/data/site";
 import { PRICING_ITEMS, PRICING_FAQS } from "@/data/pricing";
 import { CLINICAL_TEAM } from "@/data/team";
 import { EMERGENCY_NOTE, GUIDES, PACKAGES, PAYMENT_METHODS, TRAVEL_INFO } from "@/data/patient-info";
@@ -8,6 +8,7 @@ const list = (items: string[]) => items.join("; ");
 const knowledge = [
   `CLINIC: ${siteSettings.title}. Address: ${siteSettings.addressLines.join(", ")}. Phone: ${siteSettings.phonePrimary} (also WhatsApp), ${siteSettings.phoneSecondary}. Email: ${siteSettings.emailPrimary}.`,
   `HOURS: ${list(siteSettings.serviceHours.map((h) => `${h.label}: ${h.value}`))}`,
+  `CLOSED FOR HOLIDAYS ON: ${closedDates.join(", ")}. Other holidays may apply, so ask patients to confirm.`,
   `TREATMENTS:\n${treatments.map((t) => `- ${t.title}: ${t.summary}`).join("\n")}`,
   `DENTISTS:\n${CLINICAL_TEAM.map((d) => `- ${d.name}, ${d.title}, ${d.role}. Credentials: ${list(d.credentials)}. ${d.slmcRegNo ? `SLMC registration ${d.slmcRegNo}.` : ""}`).join("\n")}`,
   `STARTING FEES (estimates; final fee is given in writing after examination):\n${PRICING_ITEMS.map((p) => `- ${p.name}: from ${p.startingPrice}${p.period ? ` ${p.period}` : ""}`).join("\n")}`,

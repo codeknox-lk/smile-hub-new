@@ -30,6 +30,7 @@ export function ReviewCarousel({ snapshot }: ReviewCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [lastInteraction, setLastInteraction] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     fetch("/api/reviews", { cache: "no-store" })
@@ -37,6 +38,7 @@ export function ReviewCarousel({ snapshot }: ReviewCarouselProps) {
       .then((data) => {
         if (data && data.featuredReviews && data.featuredReviews.length > 0) {
           setLiveSnapshot(data);
+          setActiveIndex(0);
         }
       })
       .catch(() => {});
@@ -57,17 +59,24 @@ export function ReviewCarousel({ snapshot }: ReviewCarouselProps) {
   };
 
   useEffect(() => {
+    if (paused || reviews.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setDirection(1);
       setActiveIndex((prev) => (prev + 1) % reviews.length);
-    }, 6000);
+    }, 8000);
     return () => clearInterval(timer);
-  }, [reviews.length, lastInteraction]);
+  }, [reviews.length, lastInteraction, paused]);
 
   const currentReview = reviews[activeIndex] || reviews[0];
 
   return (
-    <div className="flex flex-col">
+    <div
+      className="flex flex-col"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       {/* Sleek, refined Google Proof Badge at the top instead of a giant box */}
       <div className="mb-8 sm:mb-16 flex flex-col sm:flex-row sm:items-center justify-between border-b border-[color:var(--line)] pb-6 gap-4">
         <div className="flex items-center gap-4">
@@ -109,7 +118,7 @@ export function ReviewCarousel({ snapshot }: ReviewCarouselProps) {
             </div>
             
             {/* The Text */}
-            <p className="relative z-10 font-serif italic text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-[1.4] text-[color:var(--ink)] opacity-90 max-w-5xl">
+            <p className="relative z-10 font-serif italic text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-[1.4] text-[color:var(--ink)] opacity-90 max-w-5xl line-clamp-[8] sm:line-clamp-5">
               "{currentReview.text}"
             </p>
             

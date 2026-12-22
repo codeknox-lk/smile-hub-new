@@ -5,7 +5,7 @@ import { MobileActionDock } from "@/components/mobile-action-dock";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SplashScreen } from "@/components/splash-screen";
-import { openingSchedule, siteSettings } from "@/data/site";
+import { closedDates, openingSchedule, siteSettings } from "@/data/site";
 import { siteMeta } from "@/lib/seo";
 import "./globals.css";
 
@@ -47,6 +47,13 @@ const localBusinessSchema = {
     dayOfWeek: s.days.map((d) => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d]),
     opens: `${String(s.open).padStart(2, "0")}:00`,
     closes: `${String(s.close).padStart(2, "0")}:00`
+  })),
+  specialOpeningHoursSpecification: closedDates.map((date) => ({
+    "@type": "OpeningHoursSpecification",
+    validFrom: date,
+    validThrough: date,
+    opens: "00:00",
+    closes: "00:00"
   })),
   sameAs: [siteSettings.facebookUrl, siteSettings.instagramUrl, siteSettings.tiktokUrl, siteSettings.youtubeUrl].filter(Boolean)
 };

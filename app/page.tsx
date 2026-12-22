@@ -49,6 +49,8 @@ const quickSignals = [
   "WhatsApp-first appointments"
 ];
 
+export const revalidate = 3600;
+
 export default async function HomePage() {
   const reviewSnapshot = await getReviewSnapshot();
 
@@ -358,8 +360,12 @@ export default async function HomePage() {
                       <p className="text-xs uppercase tracking-[0.2em] text-white/70 font-bold">Hours</p>
                       <ul className="mt-4 space-y-4 text-sm text-white/80">
                         <li className="flex justify-between items-center gap-4 border-b border-white/5 pb-3">
-                          <span className="font-semibold text-white">Tue - Sat</span> 
+                          <span className="font-semibold text-white">Tue - Fri</span> 
                           <span>5:00 PM – 7:00 PM</span>
+                        </li>
+                        <li className="flex justify-between items-center gap-4 border-b border-white/5 pb-3">
+                          <span className="font-semibold text-white">Saturday</span> 
+                          <span>3:00 PM – 7:00 PM</span>
                         </li>
                         <li className="flex justify-between items-center gap-4 border-b border-white/5 pb-3">
                           <span className="font-semibold text-white">Sunday</span> 

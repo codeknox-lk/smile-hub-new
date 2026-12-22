@@ -15,6 +15,7 @@ type AboutHeroProps = {
   secondaryLabel?: string;
   image: string;
   imageAlt: string;
+  rating: number;
 };
 
 export function AboutHero({
@@ -26,7 +27,8 @@ export function AboutHero({
   secondaryHref,
   secondaryLabel,
   image,
-  imageAlt
+  imageAlt,
+  rating
 }: AboutHeroProps) {
   return (
     <section className="relative w-full min-h-[88svh] lg:min-h-[82vh] flex items-end lg:items-center justify-start overflow-hidden -mt-24 pt-24 pb-0 lg:-mt-28 lg:pt-28 lg:pb-0">
@@ -101,7 +103,7 @@ export function AboutHero({
               <div className="flex text-amber-400 shrink-0">
                 {[...Array(5)].map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
               </div>
-              <span className="text-xs font-semibold text-[color:var(--ink)] leading-tight">5.0 Google Rating</span>
+              <span className="text-xs font-semibold text-[color:var(--ink)] leading-tight">{rating.toFixed(1)} Google Rating</span>
             </div>
             <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
               <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-700" />

@@ -14,6 +14,8 @@ export const metadata = createMetadata({
   path: "/about"
 });
 
+export const revalidate = 3600;
+
 export default async function AboutPage() {
   const reviewSnapshot = await getReviewSnapshot();
 
@@ -33,6 +35,7 @@ export default async function AboutPage() {
         secondaryLabel="Book consultation"
         image="/images/clinic-lounge.webp"
         imageAlt="Smile Hub waiting lounge in Kandy"
+        rating={reviewSnapshot.rating}
       />
 
       <AboutPillars

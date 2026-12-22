@@ -119,7 +119,7 @@ export function HeroModernHealth({ reviewSnapshot }: HeroModernHealthProps) {
           {/* Signal 1: Reviews */}
           <div className="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-4 group">
             <div className="flex h-10 w-10 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-white shadow-sm border border-[color:var(--line)] transition-transform group-hover:scale-105">
-              <span className="text-base sm:text-xl font-black text-[color:var(--ink)]">5.0</span>
+              <span className="text-base sm:text-xl font-black text-[color:var(--ink)]">{reviewSnapshot.rating.toFixed(1)}</span>
             </div>
             <div>
               <div className="flex justify-center sm:justify-start gap-0.5 sm:gap-1 text-amber-400">
@@ -128,7 +128,7 @@ export function HeroModernHealth({ reviewSnapshot }: HeroModernHealthProps) {
                 ))}
               </div>
               <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[color:var(--muted)] mt-1">
-                {reviewSnapshot?.reviewCount || "60+"} Google Reviews
+                {reviewSnapshot.reviewCount} Google Reviews
               </p>
             </div>
           </div>

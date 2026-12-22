@@ -32,7 +32,7 @@ export const CLINICAL_TEAM: TeamMember[] = [
       "Full Mouth Rehabilitation",
       "Digital Smile Design"
     ],
-    "image": "/images/doctor-placeholder.svg",
+    "image": "/images/team/lakmina-ekanayake-placeholder.svg",
     "featured": true
   },
   {
@@ -74,7 +74,7 @@ export const CLINICAL_TEAM: TeamMember[] = [
       "Periodontal Scaling & Maintenance",
       "Oral Health Education"
     ],
-    "image": "/images/doctor-placeholder.svg",
+    "image": "/images/team/kasun-gunawardena-placeholder.svg",
     "featured": false
   }
 ];

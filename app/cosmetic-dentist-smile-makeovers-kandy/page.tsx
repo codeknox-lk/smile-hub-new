@@ -21,7 +21,7 @@ import { quickWhatsAppMessages } from "@/data/site";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Smile Makeovers & Cosmetic Dentistry | Smile Hub Kandy",
+  title: "Smile Makeovers & Cosmetic Dentistry in Kandy",
   description: "Transform your appearance with bespoke cosmetic treatments, porcelain veneers, composite bonding, and digital smile makeovers in Kandy.",
   path: "/cosmetic-dentist-smile-makeovers-kandy"
 });
@@ -55,12 +55,12 @@ export default function DefineAndSmilePage() {
             </span>
           </span>
         }
-        body="We do not simply design smiles; we define them. Housed in our state-of-the-art Elite Suite, our cosmetic workflows are entirely digitally driven. We believe a premium smile makeover should never look artificial—it should harmonize flawlessly with your natural facial features, lip line, and personality."
+        body="We do not simply design smiles; we define them. We plan each case digitally, so you can see and discuss the options first. We believe a premium smile makeover should never look artificial—it should suit your natural facial features, lip line, and personality."
         primaryHref={quickWhatsAppMessages.general}
         primaryLabel="Chat on WhatsApp"
         secondaryHref="/book"
         secondaryLabel="Book a consultation"
-        heroImage="/images/treatments/cosmetic.png"
+        heroImage="/images/treatments/cosmetic.webp"
         heroImageAlt="Digital Smile Makeover"
       />
 
@@ -96,7 +96,7 @@ export default function DefineAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Bespoke Porcelain Veneers
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Ultra-thin, custom-milled ceramic shells designed to correct chips, gaps, and discoloration. We focus on absolute structural integrity and a translucent, natural finish that perfectly mimics natural enamel.
                   </p>
                 </div>
@@ -106,7 +106,7 @@ export default function DefineAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Composite Bonding & Contouring
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Minimally invasive, high-precision artistry used to refine tooth shape, smooth uneven edges, and achieve perfect symmetry, often completed in a single visit.
                   </p>
                 </div>
@@ -135,7 +135,7 @@ export default function DefineAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Professional Teeth Whitening
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Safe, highly effective clinical whitening systems tailored to lift deep stains and restore a brilliant, natural glow to your teeth without damaging the enamel.
                   </p>
                 </div>
@@ -145,7 +145,7 @@ export default function DefineAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Aesthetic Gum Recontouring
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Gentle, laser-assisted reshaping of the gum line to lengthen the appearance of your teeth and correct "gummy" smiles, creating a perfectly balanced aesthetic frame.
                   </p>
                 </div>
@@ -158,45 +158,45 @@ export default function DefineAndSmilePage() {
 
       {/* The Elite Suite Experience Section */}
       <SectionShell
-        eyebrow="The Elite Suite Experience"
-        title="Bespoke digital design built for absolute precision."
+        eyebrow="How we plan"
+        title="Digital planning you can see and discuss."
         body="Experience a cosmetic journey driven by high-resolution scans, facial analysis, and real-time previews."
         className="bg-white"
         align="center"
       >
         <div className="grid gap-6 md:grid-cols-3 mt-12">
           
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <Eye className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Digital Smile Previews</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
-                See your final result before we even begin. Using advanced imaging software, we overlay structural adjustments onto your digital profile.
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Digital Smile Previews</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
+                See a preview of the planned result before we begin. Using advanced imaging software, we overlay structural adjustments onto your digital profile.
               </p>
             </div>
           </article>
 
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <Maximize className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">3D Intraoral Scanning</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
-                Say goodbye to uncomfortable, messy putty impressions. We capture high-resolution, perfectly accurate digital models of your teeth in seconds.
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">3D Intraoral Scanning</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
+                Say goodbye to uncomfortable, messy putty impressions. We capture high-resolution, accurate digital models of your teeth in seconds.
               </p>
             </div>
           </article>
 
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Facial Harmony Analysis</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Facial Harmony Analysis</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                 We don't just look at your teeth; we analyze your overall facial symmetry, ensuring your new smile feels authentically and effortlessly you.
               </p>
             </div>
@@ -237,11 +237,11 @@ export default function DefineAndSmilePage() {
 
       {/* Before & After Section */}
       <SectionShell
-        eyebrow="Real Results"
+        eyebrow="What treatment can change"
         title={
           <span>
             Transformative dental care <br className="hidden sm:block" />
-            <span className="font-serif italic font-light text-[color:var(--accent)]">
+            <span className="font-serif italic font-light text-[color:var(--accent-strong)]">
               that speaks for itself.
             </span>
           </span>
@@ -281,16 +281,16 @@ export default function DefineAndSmilePage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <ActionLink 
                 href="/book"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[color:var(--accent)] text-white px-10 py-5 rounded-full font-bold tracking-wide transition-transform hover:scale-105 shadow-[0_0_30px_rgba(23,94,146,0.3)]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[color:var(--accent)] text-[color:var(--ink)] px-10 py-5 rounded-full whitespace-nowrap font-bold tracking-wide transition-transform hover:scale-105 shadow-[0_0_30px_rgba(23,94,146,0.3)]"
                 eventName="cosmetic_page_book_click"
               >
-                <CalendarDays className="h-5 w-5 text-white" />
+                <CalendarDays className="h-5 w-5" />
                 Schedule Your Aesthetic Consultation
               </ActionLink>
               <ActionLink 
                 href={quickWhatsAppMessages.general} 
                 external
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 text-white border border-white/20 px-10 py-5 rounded-full font-bold tracking-wide transition-colors hover:bg-white/20"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 text-white border border-white/20 px-10 py-5 rounded-full whitespace-nowrap font-bold tracking-wide transition-colors hover:bg-white/20"
               >
                 <MessageCircle className="h-5 w-5 text-[#25d366]" />
                 Ask via WhatsApp

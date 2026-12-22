@@ -18,6 +18,16 @@ export function FaqAccordion({ items, theme = "light" }: FaqAccordionProps) {
 
   return (
     <div className="grid gap-4">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: items.map((i) => ({ "@type": "Question", name: i.question, acceptedAnswer: { "@type": "Answer", text: i.answer } }))
+          })
+        }}
+      />
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         return (
@@ -30,6 +40,7 @@ export function FaqAccordion({ items, theme = "light" }: FaqAccordionProps) {
             }`}
           >
             <button
+              aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : index)}
               className={`flex w-full items-center justify-between gap-4 text-left text-lg font-bold cursor-pointer px-5 py-4 ${
                 theme === "dark" ? "text-white" : "text-[color:var(--ink)]"

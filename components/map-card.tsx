@@ -37,7 +37,7 @@ export function MapCard() {
               <div className="mt-2 space-y-2">
                 {siteSettings.serviceHours.map((item) => (
                   <p key={item.label} className="text-base text-[color:var(--ink)]">
-                    <span className="font-medium">{item.label}:</span> {item.value}
+                    <span className="font-medium">{item.label}:</span> <span className="whitespace-nowrap">{item.value}</span>
                   </p>
                 ))}
               </div>

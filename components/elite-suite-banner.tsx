@@ -5,7 +5,7 @@ import { Sparkles, ArrowUpRight, ShieldAlert } from "lucide-react";
 
 const techBadges = [
   "3D Intraoral Scanning",
-  "Pain-Free Laser Dentistry",
+  "Laser Dentistry",
   "AI-Driven Diagnostics",
   "Digital Smile Mock-ups",
 ];
@@ -74,7 +74,7 @@ export function EliteSuiteBanner() {
           {/* Intro Text */}
           <p className="text-base sm:text-lg leading-relaxed text-white/80 font-medium text-pretty">
             Arriving soon. An exclusive, state-of-the-art suite dedicated entirely to digital smile makeovers, 
-            complex restorations, and clear aligners. We are bringing the world's most advanced dental 
+            complex restorations, and clear aligners. We are bringing advanced dental 
             technologies directly to Kandy.
           </p>
         </div>
@@ -82,7 +82,7 @@ export function EliteSuiteBanner() {
         {/* Right Side Technology Badge Grid Column */}
         <div className="lg:col-span-5 flex flex-col justify-center">
           <div className="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-lg">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70 mb-5">
               TECHNICAL FEATURES
             </p>
             

@@ -69,13 +69,19 @@ export default function AdminPage() {
   };
 
   // Authentication Handler
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput === "1234" || pinInput === "smilehub2026") {
+    const res = await fetch("/api/admin/update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "auth", password: pinInput })
+    });
+    if (res.ok) {
       setIsAuthenticated(true);
       setAuthError("");
     } else {
-      setAuthError("Incorrect Admin PIN. Please enter 1234 or smilehub2026.");
+      const body = await res.json().catch(() => null);
+      setAuthError(body?.error || "Could not sign in.");
     }
   };
 
@@ -153,7 +159,7 @@ export default function AdminPage() {
         body: JSON.stringify({
           type: "pricing",
           data: pricingList,
-          password: pinInput || "1234",
+          password: pinInput,
           githubToken: githubToken || undefined,
         }),
       });
@@ -189,7 +195,7 @@ export default function AdminPage() {
         body: JSON.stringify({
           type: "team",
           data: teamList,
-          password: pinInput || "1234",
+          password: pinInput,
           githubToken: githubToken || undefined,
         }),
       });
@@ -233,7 +239,7 @@ export default function AdminPage() {
       startingPrice: "LKR 5,000",
       description: "Service description here...",
       inclusions: ["Initial examination", "Consultation"],
-      image: "/images/clinic-1.png",
+      image: "/images/clinic-reception.webp",
     };
     setPricingList([...pricingList, newItem]);
   };
@@ -265,7 +271,7 @@ export default function AdminPage() {
               </label>
               <input
                 type="password"
-                placeholder="Enter PIN (e.g. 1234)"
+                placeholder="Enter admin PIN"
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-sky-300 text-sm font-mono tracking-widest text-center"
@@ -286,12 +292,6 @@ export default function AdminPage() {
               <span>Unlock Admin Portal</span>
             </button>
           </form>
-
-          <div className="pt-2 border-t border-white/10 text-center">
-            <p className="text-[11px] text-white/50">
-              Default Admin PIN: <code className="text-sky-300 font-mono">1234</code> or <code className="text-sky-300 font-mono">smilehub2026</code>
-            </p>
-          </div>
         </div>
       </main>
     );

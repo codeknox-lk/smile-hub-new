@@ -6,7 +6,7 @@ import { quickWhatsAppMessages, treatments } from "@/data/site";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Treatments",
+  title: "Dental Treatments in Kandy",
   description:
     "Explore Smile Hub treatment paths including preventive care, restorative care, cosmetic dentistry, and orthodontics.",
   path: "/treatments"
@@ -19,18 +19,16 @@ export default function TreatmentsPage() {
         eyebrow="Treatments"
         title={
           <span>
-            A cleaner service library for patients who browse and decide on{" "}
-            <span className="font-serif italic font-light text-[color:var(--accent-strong)]">
-              mobile.
-            </span>
+            Dental treatments in{" "}
+            <span className="font-serif italic font-light text-[color:var(--accent-strong)]">Kandy.</span>
           </span>
         }
-        body="These treatment pages are structured for quick understanding: who the treatment helps, what to expect, and how to take the next step without reading through clutter."
+        body="Preventive, restorative, cosmetic and orthodontic care, explained in plain language: who it helps, what to expect and how to begin."
         primaryHref={quickWhatsAppMessages.general}
         primaryLabel="Ask about treatment"
         secondaryHref="/book"
         secondaryLabel="Book a consultation"
-        heroImage="/images/clinic-1.png"
+        heroImage="/images/treatments/preventive.webp"
         heroImageAlt="Smile Hub Dental Treatments"
       />
 
@@ -38,19 +36,17 @@ export default function TreatmentsPage() {
         eyebrow="Treatment library"
         title={
           <span>
-            Service pages that feel clearer, more premium, and more useful than the old{" "}
-            <span className="font-serif italic font-light text-[color:var(--accent-strong)]">
-              brochure layout.
-            </span>
+            Find the care{" "}
+            <span className="font-serif italic font-light text-[color:var(--accent-strong)]">you need.</span>
           </span>
         }
-        body="Each card leads into a focused treatment page with benefits, process, FAQs, and better mobile pacing."
+        body="Choose a treatment to see its benefits, the steps involved and common questions."
       >
         <div className="grid gap-6 md:grid-cols-2">
           {treatments.map((treatment) => (
             <article key={treatment.slug} className="surface-card overflow-hidden p-0 flex flex-col group transition-all duration-300 hover:shadow-xl border border-[color:var(--line)] rounded-2xl bg-white">
               <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-[color:var(--surface)]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={treatment.image}
                   alt={treatment.shortTitle}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -89,6 +85,13 @@ export default function TreatmentsPage() {
               </div>
             </article>
           ))}
+        </div>
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[2rem] bg-[color:var(--ink)] p-7 text-white sm:p-10 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-display text-2xl font-bold sm:text-3xl">Not sure which one you need?</h2>
+            <p className="mt-2 text-white/80">Answer three short questions and get a suggested first visit.</p>
+          </div>
+          <ActionLink href="/find-treatment" className="inline-flex min-h-12 shrink-0 items-center rounded-full bg-white px-7 py-3 font-bold text-[color:var(--ink)]">Open the treatment finder</ActionLink>
         </div>
       </SectionShell>
     </>

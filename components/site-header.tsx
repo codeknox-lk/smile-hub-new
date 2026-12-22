@@ -68,9 +68,9 @@ export function SiteHeader() {
             </ActionLink>
 
             {/* 2. Primary Navigation */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2 shrink-0">
-              {navItems.map((item, idx) => {
-                const active = item.href === "/" ? pathname === item.href : pathname.startsWith(item.href);
+            <nav className="hidden xl:flex items-center gap-0.5 shrink-0">
+              {navItems.filter((item) => item.href !== "/" && item.href !== "/book").map((item) => {
+                const active = pathname.startsWith(item.href);
 
                 if (item.label === "Treatments") {
                   return (
@@ -79,11 +79,15 @@ export function SiteHeader() {
                       className="relative"
                       onMouseEnter={() => setIsTreatmentsOpen(true)}
                       onMouseLeave={() => setIsTreatmentsOpen(false)}
+                      onKeyDown={(e) => { if (e.key === "Escape") setIsTreatmentsOpen(false); }}
+                      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsTreatmentsOpen(false); }}
                     >
                       <button
                         type="button"
-                        className={`relative inline-flex items-center gap-1.5 px-3 py-2 text-sm transition-all font-bold tracking-tight rounded-full hover:bg-white/10 whitespace-nowrap
-                          ${active ? "text-white" : "text-white/60 hover:text-white"}`}
+                        aria-expanded={isTreatmentsOpen}
+                        onClick={() => setIsTreatmentsOpen(true)}
+                        className={`relative inline-flex items-center gap-1.5 px-2.5 py-2 text-sm transition-all font-bold tracking-tight rounded-full hover:bg-white/10 whitespace-nowrap
+                          ${active ? "text-white" : "text-white/85 hover:text-white"}`}
                       >
                         {active && (
                           <motion.span
@@ -115,7 +119,7 @@ export function SiteHeader() {
                                   >
                                     {/* Background Image & Overlays */}
                                     <div className="absolute inset-0 z-0">
-                                      <img 
+                                      <img loading="lazy" decoding="async" 
                                         src={t.image} 
                                         alt={t.shortTitle} 
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover/item:scale-110 opacity-60"
@@ -135,6 +139,9 @@ export function SiteHeader() {
                                   </ActionLink>
                                 );
                               })}
+                              <ActionLink href="/treatments" className="col-span-2 flex items-center justify-center gap-2 rounded-2xl bg-slate-50 py-3 text-sm font-bold text-[color:var(--accent-strong)] hover:bg-slate-100">
+                                View all treatments <ArrowRight className="h-4 w-4" />
+                              </ActionLink>
                             </div>
                           </motion.div>
                         )}
@@ -147,8 +154,8 @@ export function SiteHeader() {
                   <ActionLink
                     key={item.href}
                     href={item.href}
-                    className={`relative px-3 py-2 text-sm font-bold tracking-tight rounded-full transition-all hover:bg-white/10 whitespace-nowrap
-                      ${active ? "text-white" : "text-white/60 hover:text-white"}`}
+                    className={`relative px-2.5 py-2 text-sm font-bold tracking-tight rounded-full transition-all hover:bg-white/10 whitespace-nowrap
+                      ${active ? "text-white" : "text-white/85 hover:text-white"}`}
                   >
                     {active && (
                       <motion.span
@@ -165,12 +172,12 @@ export function SiteHeader() {
 
           {/* 3. Action Bridge Zone */}
           <div className="flex items-center gap-4 xl:gap-6 shrink-0">
-            <div className="hidden lg:flex items-center border-l border-white/15 pl-4 xl:pl-6 gap-4 xl:gap-6 shrink-0">
+            <div className="hidden xl:flex items-center border-l border-white/15 pl-4 xl:pl-6 gap-4 xl:gap-6 shrink-0">
               <a
                 href={`tel:${formatPhoneForTel(siteSettings.phonePrimary)}`}
                 className="group flex flex-col items-end shrink-0"
               >
-                <span className="text-[10px] uppercase tracking-widest text-white/50 font-bold whitespace-nowrap">Inquiry</span>
+                <span className="text-[11px] uppercase tracking-widest text-white/75 font-bold whitespace-nowrap">Call us</span>
                 <span className="text-sm text-white/90 font-bold group-hover:text-[color:var(--accent)] transition-colors whitespace-nowrap">
                   {siteSettings.phonePrimary}
                 </span>
@@ -183,7 +190,7 @@ export function SiteHeader() {
               >
                 <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
                 <span className="relative flex items-center gap-2 whitespace-nowrap">
-                  Get Started
+                  Book on WhatsApp
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </span>
               </ActionLink>
@@ -191,8 +198,10 @@ export function SiteHeader() {
 
             <button
               type="button"
-              className="lg:hidden h-10 w-10 flex items-center justify-center rounded-xl bg-white/10 text-white"
+              className="xl:hidden h-11 w-11 flex items-center justify-center rounded-xl bg-white/10 text-white"
               onClick={() => setOpen(!open)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -212,20 +221,20 @@ export function SiteHeader() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ type: "spring", bounce: 0, duration: 0.3 }}
-              className="absolute top-[calc(100%+0.5rem)] inset-x-4 rounded-3xl border border-black/5 bg-white p-6 shadow-2xl lg:hidden z-50 overflow-hidden"
+              className="absolute top-[calc(100%+0.5rem)] inset-x-4 rounded-3xl border border-black/5 bg-white p-6 shadow-2xl xl:hidden z-50 max-h-[calc(100dvh-7rem)] overflow-y-auto"
             >
                <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
                   <Smile className="h-32 w-32 text-[color:var(--ink)]" />
                </div>
                
-              <nav className="flex flex-col gap-4 relative z-10">
+              <nav className="flex flex-col gap-1 relative z-10">
                 {navItems.map((item) => {
                   const active = item.href === "/" ? pathname === item.href : pathname.startsWith(item.href);
                   return (
                     <ActionLink
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center justify-between p-4 rounded-2xl transition ${
+                      className={`flex items-center justify-between px-4 py-3 rounded-2xl transition ${
                         active ? "bg-black/5 text-[color:var(--ink)]" : "text-[color:var(--ink)]/60"
                       }`}
                     >

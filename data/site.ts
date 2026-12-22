@@ -10,11 +10,15 @@ export type SiteSettings = {
   emailPrimary: string;
   emailSecondary: string;
   addressLines: string[];
+  /** Year of the clinic's current registration. Update after each renewal. */
+  registrationYear: number;
   serviceHours: { label: string; value: string }[];
   googleMapsUrl: string;
   bookingUrl: string;
   instagramUrl: string;
   facebookUrl: string;
+  tiktokUrl: string;
+  youtubeUrl: string;
 };
 
 export type HomepageSectionConfig = {
@@ -54,6 +58,8 @@ export type GalleryItem = {
   category: string;
   description: string;
   image: string;
+  /** Which part of the photo to keep when the card crops it, e.g. "left center". */
+  focus?: string;
 };
 
 export type FeaturedReview = {
@@ -64,6 +70,15 @@ export type FeaturedReview = {
   sourceType: "google";
   approved: boolean;
 };
+
+/**
+ * The one place for opening times: booking days, "open now" and Google's data all use this.
+ * Days: 0 = Sunday to 6 = Saturday. Hours use the 24-hour clock. Update serviceHours below to match.
+ */
+export const openingSchedule = [
+  { days: [2, 3, 4, 5, 6], open: 17, close: 19 },
+  { days: [0], open: 9, close: 14 }
+];
 
 export const siteSettings: SiteSettings = {
   name: "Smile Hub",
@@ -80,6 +95,7 @@ export const siteSettings: SiteSettings = {
     "Kandy",
     "Opposite Damro Showroom"
   ],
+  registrationYear: 2026,
   serviceHours: [
     { label: "Tuesday to Saturday", value: "5:00 PM – 7:00 PM" },
     { label: "Sunday", value: "9:00 AM – 2:00 PM" },
@@ -88,8 +104,11 @@ export const siteSettings: SiteSettings = {
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Smile%20Hub%20Premium%20Dental%20Care%2C%20Kandy",
   bookingUrl: "/book",
-  instagramUrl: "https://www.instagram.com/",
-  facebookUrl: "https://www.facebook.com/"
+  // Add the clinic's real profile addresses. Empty links are not shown.
+  instagramUrl: "",
+  facebookUrl: "",
+  tiktokUrl: "",
+  youtubeUrl: ""
 };
 
 export const homepageSections: HomepageSectionConfig = {
@@ -111,25 +130,25 @@ export const trustHighlights = [
     title: "Comfort-first care",
     description: "Thoughtful care and calm communication.",
     icon: "Heart",
-    image: "/images/why/comfort-care.png"
+    image: "/images/why/comfort-care.webp"
   },
   {
     title: "Digital diagnostics",
     description: "Modern radiographs for clear next steps.",
     icon: "Cpu",
-    image: "/images/clinic-1.png"
+    image: "/images/clinic-reception.webp"
   },
   {
     title: "Mobile booking",
     description: "Fast WhatsApp booking in one tap.",
     icon: "Smartphone",
-    image: "/images/hero-bright-bg.png"
+    image: "/images/hero-bright-bg.webp"
   },
   {
     title: "Central location",
-    description: "Peradeniya Road with easy parking.",
+    description: "Easy to find on Peradeniya Road.",
     icon: "MapPin",
-    image: "/images/hero-premium-bg.png"
+    image: "/images/hero-premium-bg.webp"
   }
 ];
 
@@ -157,7 +176,7 @@ export const treatments: TreatmentPage[] = [
     shortTitle: "Family Preventive & Kids Dentistry",
     title: "Family Preventive & Kids Dentistry",
     summary:
-      "From childhood's first tooth to comprehensive adult maintenance, we provide expert care in a welcoming, anxiety-free environment designed for every member of your family.",
+      "From childhood's first tooth to comprehensive adult maintenance, we provide expert care in a calm, welcoming environment designed for every member of your family.",
     idealFor: "Patients who want consistent maintenance, early detection, and healthier gums and teeth.",
     heroTag: "Healthy foundations",
     benefits: [
@@ -182,7 +201,7 @@ export const treatments: TreatmentPage[] = [
         answer: "Yes. A preventive appointment can include an exam, professional cleaning, and tailored hygiene advice."
       }
     ],
-    image: "/images/treatments/preventive.png"
+    image: "/images/treatments/preventive.webp"
   },
   {
     slug: "/restore-implants-surgery-kandy",
@@ -190,12 +209,12 @@ export const treatments: TreatmentPage[] = [
     shortTitle: "Complete Smile Restoration",
     title: "Complete Smile Restoration",
     summary:
-      "Advanced implants, restorative therapies, and expert oral surgery designed to seamlessly rebuild your confidence. We bring full function and flawless aesthetics back to your smile with uncompromising precision.",
+      "Advanced implants, restorative therapies, and expert oral surgery designed to seamlessly rebuild your confidence. We focus on restoring comfortable function and a natural look.",
     idealFor: "Patients with damaged, painful, worn, or missing tooth structure who want function restored.",
     heroTag: "Repair with confidence",
     benefits: [
-      "Regain flawless functionality with dental implants guided by advanced 3D technology.",
-      "Preserve your natural teeth with precise, pain-free restorative and root canal therapies.",
+      "Replace missing teeth with carefully planned dental implants.",
+      "Preserve your natural teeth with gentle restorative and root canal therapies.",
       "Expert oral surgery delivered in a calming, sophisticated environment.",
       "Seamlessly blend structural strength with premium aesthetics for a natural finish."
     ],
@@ -215,7 +234,7 @@ export const treatments: TreatmentPage[] = [
         answer: "Yes. Smile Hub emphasizes clear explanations so patients understand the options, process, and likely outcomes."
       }
     ],
-    image: "/images/treatments/restorative.png"
+    image: "/images/treatments/restorative.webp"
   },
   {
     slug: "/cosmetic-dentist-smile-makeovers-kandy",
@@ -228,9 +247,9 @@ export const treatments: TreatmentPage[] = [
     heroTag: "Refine your smile",
     benefits: [
       "Preview your future smile with advanced digital imaging before any treatment begins.",
-      "Correct imperfections flawlessly using ultra-thin, custom-crafted porcelain veneers.",
+      "Improve shape and shade with ultra-thin, custom-crafted porcelain veneers.",
       "Achieve a luminous, deeply refreshed appearance with professional whitening therapies.",
-      "Experience minimally invasive aesthetic contouring for perfect symmetry and balance."
+      "Experience minimally invasive aesthetic contouring for better symmetry and balance."
     ],
     ctaText: "Begin Your Aesthetic Journey",
     process: [
@@ -249,7 +268,7 @@ export const treatments: TreatmentPage[] = [
         answer: "Yes. Treatment planning should match your preferred level of brightness and refinement."
       }
     ],
-    image: "/images/treatments/cosmetic.png"
+    image: "/images/treatments/cosmetic.webp"
   },
   {
     slug: "/align-orthodontics-clear-aligners-kandy",
@@ -261,9 +280,9 @@ export const treatments: TreatmentPage[] = [
     idealFor: "Patients with crowding, spacing, bite concerns, or cosmetic alignment goals.",
     heroTag: "Straighten with clarity",
     benefits: [
-      "Achieve perfectly straight teeth using virtually invisible, removable clear aligner technology.",
+      "Straighten teeth discreetly with clear, removable aligners.",
       "Experience comfortable, impression-free planning with our highly accurate 3D intraoral scanners.",
-      "Enjoy highly personalized, focused care within our dedicated, premium Aligner Suite.",
+      "Enjoy highly personalized, focused care within our calm, private clinic.",
       "Correct complex alignment and bite issues with modern, low-profile traditional bracket systems."
     ],
     ctaText: "Begin Your Alignment Journey",
@@ -283,46 +302,36 @@ export const treatments: TreatmentPage[] = [
         answer: "Yes. Smile Hub’s approach emphasizes clear expectations, timing, and step-by-step planning."
       }
     ],
-    image: "/images/treatments/orthodontics.png"
+    image: "/images/treatments/orthodontics-smile.webp"
   }
 ];
 
+// Real photos of the clinic only. Add treatment-room photos here when available.
 export const galleryItems: GalleryItem[] = [
   {
-    title: "Reception welcome",
-    category: "Clinic experience",
-    description: "A warm arrival experience with a tidy, premium-feeling reception zone.",
-    image: "/images/hero-premium-bg.png"
+    title: "Reception",
+    category: "Clinic",
+    description: "The front desk, where every visit begins.",
+    image: "/images/clinic-reception.webp"
   },
   {
-    title: "Treatment suite",
-    category: "Clinical care",
-    description: "A calm clinical setup designed around comfort, efficiency, and modern tools.",
-    image: "/images/clinic-1.png"
+    title: "Waiting lounge",
+    category: "Clinic",
+    description: "Comfortable seating while you wait for your appointment.",
+    image: "/images/clinic-lounge.webp"
   },
   {
-    title: "Patient consultation corner",
-    category: "Consultations",
-    description: "A quieter space for clear conversations, treatment explanations, and planning.",
-    image: "/images/doctor-1.png"
+    title: "A calm welcome",
+    category: "Details",
+    description: "Natural materials, warm light and fresh flowers at the desk.",
+    image: "/images/clinic-desk.webp",
+    focus: "left center"
   },
   {
-    title: "Diagnostic technology",
-    category: "Technology",
-    description: "Digital-first tools that support more confident decisions and smoother visits.",
-    image: "/images/treatments/preventive.png"
-  },
-  {
-    title: "Before your appointment",
-    category: "Clinic experience",
-    description: "Details that help the clinic feel organized, reassuring, and easy to navigate.",
-    image: "/images/patient-1.png"
-  },
-  {
-    title: "Smile confidence moments",
-    category: "Atmosphere",
-    description: "The kind of polished, welcoming environment patients remember after a visit.",
-    image: "/images/treatments/cosmetic.png"
+    title: "Signature wall",
+    category: "Details",
+    description: "Defining the Perfect Smile. Precisely. The words that greet you while you wait.",
+    image: "/images/clinic-signature.webp"
   }
 ];
 
@@ -336,23 +345,13 @@ export const featuredReviews: FeaturedReview[] = [
       "https://www.google.com/maps/search/?api=1&query=Smile%20Hub%20Premium%20Dental%20Care%2C%20Kandy",
     sourceType: "google",
     approved: true
-  },
-  {
-    reviewerName: "Google reviewer",
-    rating: 5,
-    quote:
-      "Warm staff, premium care, and a clinic environment that helps patients feel at ease from the start.",
-    sourceUrl:
-      "https://www.google.com/maps/search/?api=1&query=Smile%20Hub%20Premium%20Dental%20Care%2C%20Kandy",
-    sourceType: "google",
-    approved: true
   }
 ];
 
 export const faqItems = [
   {
     question: "How do I book the fastest?",
-    answer: "WhatsApp is the fastest route. You can also call directly or submit the appointment form."
+    answer: "WhatsApp is the fastest way. You can also call us or fill in the form on the Book page."
   },
   {
     question: "Where is Smile Hub located?",
@@ -366,7 +365,7 @@ export const faqItems = [
   {
     question: "What kind of treatments do you offer?",
     answer:
-      "Smile Hub highlights preventive care, restorative care, cosmetic dentistry, and orthodontic treatment, with personalized guidance based on your needs."
+      "We offer preventive care, restorative care, cosmetic dentistry, and orthodontic treatment, with advice based on your needs."
   }
 ];
 
@@ -377,6 +376,7 @@ export const navItems = [
   { href: "/team", label: "Our Team" },
   { href: "/about", label: "About" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/patient-info", label: "Patient Info" },
   { href: "/book", label: "Book" },
   { href: "/contact", label: "Contact" }
 ] as const;

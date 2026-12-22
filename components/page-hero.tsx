@@ -28,42 +28,44 @@ export function PageHero({
   heroImageAlt
 }: PageHeroProps) {
   return (
-    <section className="relative w-full min-h-[95vh] flex items-end lg:items-center justify-start overflow-hidden -mt-24 pt-24 lg:-mt-28 lg:pt-28 lg:pb-0 bg-[color:var(--background)]">
+    <section className="relative w-full min-h-[88svh] lg:min-h-[82vh] flex items-end lg:items-center justify-start overflow-hidden -mt-24 pt-24 lg:-mt-28 lg:pt-28 lg:pb-0 bg-[color:var(--background)]">
       
       {/* Background Image & Overlays (ContactHero Style 100% Match) */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[color:var(--background)]">
         {heroImage && (
-          <motion.img 
+          <motion.img
+            fetchPriority="high"
             initial={{ scale: 1.05 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
             src={heroImage} 
             alt={heroImageAlt || "Page Hero"} 
-            className="absolute inset-0 w-full h-full object-cover object-center saturate-[0.95]"
+            className="absolute inset-x-0 top-0 h-[46%] sm:h-[54%] lg:h-full w-full origin-bottom lg:origin-center object-cover object-center lg:object-center"
           />
         )}
         {/* Subtle gradient to ensure text readability on the left, fading out faster */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--background)]/90 via-[color:var(--background)]/40 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-[calc(46%+2px)] sm:h-[calc(54%+2px)] bg-gradient-to-t from-[color:var(--background)] via-[color:var(--background)]/70 via-40% to-transparent lg:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-[color:var(--background)] via-[color:var(--background)]/85 to-[color:var(--background)]/10 xl:via-[color:var(--background)]/75 lg:block" />
         
         {/* Seamless blend into the next section */}
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[color:var(--background)] to-transparent" />
       </div>
 
       {/* Left Typography Side */}
-      <div className="relative z-10 w-full lg:w-[50%] xl:w-[45%] flex flex-col justify-end lg:justify-center px-6 pt-12 pb-8 sm:px-12 sm:pb-20 lg:pl-20 xl:pl-24 lg:pr-12 lg:py-20">
+      <div className="relative z-10 mx-auto w-full max-w-7xl flex flex-col justify-end lg:justify-center px-4 pt-44 pb-28 sm:px-8 sm:pt-12 sm:pb-24 lg:py-20">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-xl mx-auto lg:mx-0"
+          className="w-full max-w-2xl"
         >
-          <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
             {eyebrow}
           </p>
-          <h1 className="mt-4 sm:mt-8 font-display text-4xl sm:text-6xl lg:text-[5rem] font-semibold leading-[1.05] tracking-tight text-[color:var(--ink)]">
+          <h1 className="mt-4 sm:mt-8 font-display text-4xl sm:text-6xl lg:text-[4.75rem] text-balance font-semibold leading-[1.05] tracking-tight text-[color:var(--ink)]">
             {title}
           </h1>
-          <p className="mt-4 sm:mt-8 text-base sm:text-lg md:text-xl leading-relaxed text-[color:var(--muted)] font-medium">
+          <p className="mt-4 sm:mt-8 text-base sm:text-lg md:text-xl leading-relaxed text-[color:var(--ink)] font-medium">
             {body}
           </p>
           

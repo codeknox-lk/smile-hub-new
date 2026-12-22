@@ -20,7 +20,7 @@ import { quickWhatsAppMessages } from "@/data/site";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Clear Aligners & Orthodontics | Smile Hub Kandy",
+  title: "Clear Aligners & Orthodontics in Kandy",
   description: "Straighten your teeth with absolute precision and discretion. Premium clear aligners and modern low-profile braces in Kandy.",
   path: "/align-orthodontics-clear-aligners-kandy"
 });
@@ -55,7 +55,7 @@ export default function AlignAndSmilePage() {
         primaryLabel="Chat on WhatsApp"
         secondaryHref="/book"
         secondaryLabel="Book a consultation"
-        heroImage="/images/treatments/orthodontics.png"
+        heroImage="/images/treatments/orthodontics-smile.webp"
         heroImageAlt="Orthodontic Treatments and Aligners"
       />
 
@@ -91,7 +91,7 @@ export default function AlignAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Virtually Invisible Care
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Straighten your teeth discreetly with custom-fabricated, ultra-clear aligners that fit seamlessly into your daily life.
                   </p>
                 </div>
@@ -101,7 +101,7 @@ export default function AlignAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     3D Digital Precision
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Say goodbye to uncomfortable traditional molds. We utilize advanced 3D intraoral scanning to capture a flawless digital impression of your teeth in minutes.
                   </p>
                 </div>
@@ -111,7 +111,7 @@ export default function AlignAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Predictable Results
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Visualize your entire treatment journey and your final, defined smile before you even wear your first aligner.
                   </p>
                 </div>
@@ -140,7 +140,7 @@ export default function AlignAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Low-Profile Brackets
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     For cases requiring complex biomechanical control, we offer modern bracket systems that are smaller, more comfortable, and highly effective.
                   </p>
                 </div>
@@ -150,7 +150,7 @@ export default function AlignAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Comprehensive Bite Correction
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Moving beyond aesthetics to ensure your upper and lower jaws function together perfectly, protecting against long-term wear and joint issues.
                   </p>
                 </div>
@@ -160,7 +160,7 @@ export default function AlignAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Tailored Teen & Adult Care
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Expertly managed treatment plans designed to address the unique structural needs of patients at any stage of life.
                   </p>
                 </div>
@@ -181,37 +181,37 @@ export default function AlignAndSmilePage() {
       >
         <div className="grid gap-6 md:grid-cols-3 mt-12">
           
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <Award className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">The Aligner Suite Experience</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">The Aligner Suite Experience</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                 Your orthodontic visits take place in a dedicated, premium suite thoughtfully designed for focused, uninterrupted care.
               </p>
             </div>
           </article>
 
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Effortless Maintenance</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Effortless Maintenance</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                 Clear aligners allow you to maintain your standard brushing and flossing routines without the obstruction of wires.
               </p>
             </div>
           </article>
 
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Defining Symmetry</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Defining Symmetry</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                 Our orthodontic approach doesn't just straighten teeth; it harmonizes your dental alignment with your unique facial proportions.
               </p>
             </div>
@@ -222,11 +222,11 @@ export default function AlignAndSmilePage() {
 
       {/* Before & After Section */}
       <SectionShell
-        eyebrow="Real Results"
+        eyebrow="What treatment can change"
         title={
           <span>
             Transformative dental care <br className="hidden sm:block" />
-            <span className="font-serif italic font-light text-[color:var(--accent)]">
+            <span className="font-serif italic font-light text-[color:var(--accent-strong)]">
               that speaks for itself.
             </span>
           </span>
@@ -250,7 +250,7 @@ export default function AlignAndSmilePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05)_0%,transparent_70%)]" />
         <div className="relative mx-auto max-w-5xl px-6 sm:px-8 lg:px-12 text-center">
           
-          <p className="text-xs uppercase tracking-[0.3em] font-bold text-[color:var(--accent-light)] mb-6">
+          <p className="text-xs uppercase tracking-[0.22em] font-bold text-[color:var(--accent-light)] mb-6">
             Begin Your Alignment
           </p>
           <h2 className="text-balance font-display text-4xl sm:text-6xl font-semibold leading-[1.05] text-white tracking-tight">
@@ -264,10 +264,10 @@ export default function AlignAndSmilePage() {
           <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center items-center">
             <ActionLink
               href="/book"
-              className="inline-flex items-center gap-3 bg-[color:var(--accent)] hover:brightness-110 text-white px-8 py-4 rounded-2xl font-bold tracking-wide transition-all shadow-lg shadow-[color:var(--accent)]/20"
+              className="inline-flex items-center gap-3 bg-[color:var(--accent)] hover:brightness-110 text-[color:var(--ink)] px-8 py-4 rounded-2xl font-bold tracking-wide transition-all shadow-lg shadow-[color:var(--accent)]/20"
               eventName="align_page_book_click"
             >
-              <CalendarDays className="h-5 w-5 text-white" />
+              <CalendarDays className="h-5 w-5" />
               Schedule Your Orthodontic Consultation
             </ActionLink>
             

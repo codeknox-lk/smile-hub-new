@@ -41,7 +41,7 @@ export function DisplayCard({
         <p className={cn("text-base sm:text-lg font-bold tracking-tight truncate", titleClassName)}>{title}</p>
       </div>
       <p className="text-xs sm:text-sm leading-relaxed max-w-[90%] text-pretty text-[color:var(--ink)]/80 font-medium">{description}</p>
-      <p className="text-[10px] sm:text-xs font-semibold text-[color:var(--muted)]">{date}</p>
+      <p className="text-[11px] sm:text-xs font-semibold text-[color:var(--muted)]">{date}</p>
     </div>
   );
 }
@@ -156,7 +156,7 @@ export default function DisplayCards({ cards }: DisplayCardsProps) {
               key={index}
               type="button"
               onClick={() => handleSelectCard(index)}
-              aria-label={`Select pillar ${num} ${label}`}
+              aria-pressed={isActive}
               className={cn(
                 "px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all duration-300 flex items-center gap-1.5 border select-none cursor-pointer",
                 isActive
@@ -166,7 +166,7 @@ export default function DisplayCards({ cards }: DisplayCardsProps) {
             >
               <span
                 className={cn(
-                  "font-mono text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded-full font-semibold",
+                  "font-mono text-[11px] sm:text-[11px] px-1.5 py-0.5 rounded-full font-semibold",
                   isActive
                     ? "bg-white/20 text-white"
                     : "bg-[color:var(--accent-strong)]/10 text-[color:var(--accent-strong)]"

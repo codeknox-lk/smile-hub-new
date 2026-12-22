@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Mail, MapPinned, MessageCircleMore, Phone } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { MapCard } from "@/components/map-card";
@@ -49,8 +50,8 @@ export default function ContactPage() {
         primaryLabel="Message on WhatsApp"
         secondaryHref={siteSettings.googleMapsUrl}
         secondaryLabel="Get directions"
-        image="/images/new/contact-hero.jpg"
-        imageAlt="Smile Hub Clinic Reception"
+        image="/images/clinic-reception.webp"
+        imageAlt="Smile Hub reception desk with the clinic sign"
       />
 
       <SectionShell
@@ -62,6 +63,9 @@ export default function ContactPage() {
         }
         body="Conveniently located on Peradeniya Road. Drop by for a consultation, or reach out to our friendly team via WhatsApp, phone, or email to schedule your visit."
       >
+        <p className="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 font-semibold text-red-950">
+          Severe pain, swelling or an injury? <Link href="/emergency" className="font-bold underline">See what to do in a dental emergency</Link>
+        </p>
         <MapCard />
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
@@ -76,7 +80,7 @@ export default function ContactPage() {
               <MessageCircleMore className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#25D366]">WhatsApp</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-green-700">WhatsApp</p>
               <p className="mt-1 text-sm sm:text-base font-bold text-[color:var(--ink)] truncate">{siteSettings.phonePrimary}</p>
             </div>
           </ActionLink>
@@ -121,6 +125,7 @@ export default function ContactPage() {
           </>
         }
         body="Find quick answers to common questions about parking, insurance, and appointments before you visit."
+        align="center"
       >
         <div className="mx-auto max-w-3xl mt-8">
           <FaqAccordion items={contactFaqs} />

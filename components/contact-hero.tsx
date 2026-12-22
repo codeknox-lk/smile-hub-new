@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, MapPin, Clock } from "lucide-react";
 import { ActionLink } from "./action-link";
 import { siteSettings } from "@/data/site";
+import { getOpenStatus } from "@/lib/hours";
 
 type ContactHeroProps = {
   eyebrow: string;
@@ -33,40 +34,9 @@ export function ContactHero({
   const [nextOpenText, setNextOpenText] = useState("See hours below");
 
   useEffect(() => {
-    // Real clinic hours based on Google Maps
-    const now = new Date();
-    const day = now.getDay();
-    const hour = now.getHours();
-    
-    let open = false;
-    let nextText = "See hours below";
-
-    if (day >= 2 && day <= 6) { // Tue-Sat
-      if (hour >= 17 && hour < 19) {
-        open = true;
-      } else if (hour < 17) {
-        nextText = "Opens today at 5 PM";
-      } else { // hour >= 19
-        if (day === 6) { // Saturday
-          nextText = "Opens tomorrow at 9 AM";
-        } else {
-          nextText = "Opens tomorrow at 5 PM";
-        }
-      }
-    } else if (day === 0) { // Sunday
-      if (hour >= 9 && hour < 14) {
-        open = true;
-      } else if (hour < 9) {
-        nextText = "Opens today at 9 AM";
-      } else { // hour >= 14
-        nextText = "Opens Tue at 5 PM";
-      }
-    } else if (day === 1) { // Monday
-      nextText = "Opens tomorrow at 5 PM";
-    }
-
-    setIsOpen(open);
-    setNextOpenText(nextText);
+    const status = getOpenStatus();
+    setIsOpen(status.isOpen);
+    setNextOpenText(status.text);
   }, []);
 
   return (
@@ -74,21 +44,23 @@ export function ContactHero({
       
       {/* Background Image & Overlays (Gallery Hero Style) */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[color:var(--background)]">
-        <motion.img 
+        <motion.img
+          fetchPriority="high"
           initial={{ scale: 1.05 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
           src={image} 
           alt={imageAlt} 
-          className="absolute inset-0 w-full h-full object-cover object-center saturate-[0.95]"
+          className="absolute inset-x-0 top-0 h-[46%] sm:h-[54%] lg:h-full w-full origin-bottom lg:origin-center object-cover object-[52%_30%] lg:object-center"
         />
         {/* Subtle gradient to ensure text readability on the left/bottom */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--background)]/90 via-[color:var(--background)]/50 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[color:var(--background)] via-[color:var(--background)]/70 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-[calc(46%+2px)] sm:h-[calc(54%+2px)] bg-gradient-to-t from-[color:var(--background)] via-[color:var(--background)]/70 via-40% to-transparent lg:hidden" />
+        
+        <div className="absolute inset-x-0 bottom-0 hidden h-[62%] bg-gradient-to-t from-[color:var(--background)] via-[color:var(--background)]/90 to-transparent lg:block" />
       </div>
 
       {/* Side-by-side Bottom Layout */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 pt-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-44 sm:pt-16 pb-20 md:pb-0">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -97,7 +69,25 @@ export function ContactHero({
         >
           {/* Left Below Block: Eyebrow + Title */}
           <div className="w-full lg:w-[46%] flex flex-col justify-end">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
+      {/* Live status */}
+      <motion.div 
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+        className="mb-6 inline-flex w-fit items-center gap-3 rounded-2xl border border-gray-200/50 bg-white/95 px-4 py-3 shadow-lg"
+      >
+        <div className="relative flex h-3 w-3">
+          <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isOpen ? 'bg-green-400' : 'bg-amber-400'}`}></span>
+          <span className={`relative inline-flex rounded-full h-3 w-3 ${isOpen ? 'bg-green-500' : 'bg-amber-500'}`}></span>
+        </div>
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Live Status</p>
+          <p className="text-sm font-bold text-slate-900">
+            {isOpen ? `Open now • ${nextOpenText}` : `Closed • ${nextOpenText}`}
+          </p>
+        </div>
+      </motion.div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
               {eyebrow}
             </p>
             <h1 className="mt-3 sm:mt-4 font-display text-4xl sm:text-5xl lg:text-5xl font-semibold leading-[1.08] tracking-tight text-[color:var(--ink)]">
@@ -107,7 +97,7 @@ export function ContactHero({
 
           {/* Next to that / Bottom Middle Block: Body + Buttons + Hours/Location */}
           <div className="w-full lg:w-[50%] flex flex-col justify-end">
-            <p className="text-base sm:text-lg leading-relaxed text-[color:var(--muted)] font-medium">
+            <p className="text-base sm:text-lg leading-relaxed text-[color:var(--ink)] font-medium">
               {body}
             </p>
             
@@ -152,25 +142,6 @@ export function ContactHero({
           </div>
         </motion.div>
       </div>
-
-      {/* Floating Live Status Badge */}
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.9, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 1 }}
-        className="absolute top-28 lg:top-auto lg:bottom-12 left-4 lg:left-auto lg:right-12 z-30 flex items-center gap-3 sm:gap-4 rounded-2xl bg-white/95 backdrop-blur-md border border-gray-200/50 p-3 sm:p-4 shadow-xl"
-      >
-        <div className="relative flex h-3 w-3">
-          <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isOpen ? 'bg-green-400' : 'bg-amber-400'}`}></span>
-          <span className={`relative inline-flex rounded-full h-3 w-3 ${isOpen ? 'bg-green-500' : 'bg-amber-500'}`}></span>
-        </div>
-        <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Live Status</p>
-          <p className="text-sm font-bold text-slate-900">
-            {isOpen ? "Open • Walk-ins welcome" : `Closed • ${nextOpenText}`}
-          </p>
-        </div>
-      </motion.div>
     </section>
   );
 }

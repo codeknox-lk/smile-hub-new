@@ -3,6 +3,14 @@
 @theme {
   --font-display: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* The root size is 80%, so small text is set larger here to stay readable */
+  --text-xs: 0.9375rem;
+  --text-sm: 1.0625rem;
+  --text-base: 1.1875rem;
+  --text-lg: 1.3125rem;
+  --container-5xl: 76rem;
+  --container-6xl: 84rem;
+  --container-7xl: 94rem;
 }
 
 :root {
@@ -11,7 +19,7 @@
   --surface-overlay: rgba(245, 251, 255, 0.82);
   --sand-strong: #d6eefb;
   --ink: #0b3551;
-  --muted: #5d7b91;
+  --muted: #48667c;
   --line: rgba(63, 150, 206, 0.14);
   --accent: #58ccf4;
   --accent-strong: #136f9b;
@@ -41,6 +49,20 @@
     font-family: var(--font-sans);
   }
 
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   a {
     color: inherit;
     text-decoration: none;
@@ -60,8 +82,8 @@
   }
 
   .section-kicker {
-    font-size: 0.75rem;
-    line-height: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.28em;
@@ -88,12 +110,13 @@
   .button-primary {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 100%);
-    padding: 0.75rem 1.25rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent-deep) 100%);
+    padding: 0.9rem 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
     color: white;
     transition: transform 0.2s, filter 0.2s;
 
@@ -106,13 +129,14 @@
   .button-secondary {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
     border: 1px solid var(--line);
     background-color: rgba(255, 255, 255, 0.88);
-    padding: 0.75rem 1.25rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    padding: 0.9rem 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
     color: var(--ink);
     transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
 
@@ -139,8 +163,8 @@
     border-radius: 1.25rem;
     border: 1px solid var(--line);
     background-color: var(--surface);
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
+    padding: 0.9rem 1.1rem;
+    font-size: 16px;
     color: var(--ink);
     outline: none;
     transition: border-color 0.2s, background-color 0.2s;
@@ -172,4 +196,16 @@
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+@media print {
+  body > div > :not(main) { display: none !important; }
+  @page { size: A4; margin: 12mm; }
+  main button { display: none !important; }
+  html { font-size: 62.5%; }
+  body { background: #fff !important; }
+  main > div { max-width: none !important; padding: 0 !important; }
+  .surface-card { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+  label, fieldset { break-inside: avoid; }
+  input:not([type="checkbox"]), textarea { border: 1px solid #555 !important; resize: none; }
 }

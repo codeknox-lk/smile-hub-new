@@ -12,7 +12,7 @@ test.describe("Homepage Hero & Navigation Responsiveness", () => {
     await page.setViewportSize({ width: 375, height: 812 });
 
     // 2. Locate the mobile menu hamburger button (the button in header that isn't hidden)
-    const hamburgerBtn = page.locator("header button.lg\\:hidden");
+    const hamburgerBtn = page.locator("header button.xl\\:hidden");
     await expect(hamburgerBtn).toBeVisible();
 
     // 3. Open mobile menu
@@ -48,7 +48,7 @@ test.describe("Homepage Hero & Navigation Responsiveness", () => {
 
   test("should navigate to subpages correctly via desktop navigation menu", async ({ page }) => {
     // Ensure we are on desktop size
-    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.setViewportSize({ width: 1440, height: 900 });
 
     // Locate the "About" link and click it
     const aboutLink = page.locator("header nav a", { hasText: "About" }).first();
@@ -60,13 +60,10 @@ test.describe("Homepage Hero & Navigation Responsiveness", () => {
   });
 
   test("should display treatment cards and allow clicking category link", async ({ page }) => {
-    // Locate the last treatment stack item link (never covered by sticky stack overlays)
-    const treatmentLink = page.locator('span:has-text("Begin Your Treatment Journey")').last();
-    await expect(treatmentLink).toBeVisible();
-
-    // Click on the link using force to bypass sticky header overlap interception
+    const treatmentLink = page.locator('a:has-text("Explore")').last();
+    const href = await treatmentLink.getAttribute("href");
     await treatmentLink.click({ force: true });
-    await expect(page).toHaveURL(/\/treatments\/[a-z-]+$/);
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
   });
 
   test("should display the before/after interactive slider", async ({ page }) => {
@@ -89,18 +86,9 @@ test.describe("Homepage Hero & Navigation Responsiveness", () => {
     await expect(highlightCard).toBeVisible();
   });
 
-  test("should transition reviews in the carousel on clicking arrows", async ({ page }) => {
-    // Locate the first review text initially visible
-    const reviewTextLocator = page.locator("p.font-serif.italic");
-    const initialReviewText = await reviewTextLocator.innerText();
-
-    // Click the "Next" button in the carousel
-    const nextBtn = page.locator('button[aria-label="Next review"]');
-    await expect(nextBtn).toBeVisible();
-    await nextBtn.click({ force: true });
-
-    // Verify the text content changes (representing a slide transition)
-    await expect(reviewTextLocator).not.toHaveText(initialReviewText);
+  test("should show the Google rating and at least one review", async ({ page }) => {
+    await expect(page.getByText(/reviews on Google/)).toBeVisible();
+    await expect(page.locator("p.font-serif.italic").first()).toBeVisible();
   });
 
   test("should display footer links and contact details", async ({ page }) => {
@@ -122,7 +110,7 @@ test.describe("Homepage Hero & Navigation Responsiveness", () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.waitForTimeout(1000);
 
-    const doctorCard = page.locator('article:has-text("Smile Hub Clinical Team")');
+    const doctorCard = page.locator('article:has-text("Dr. Lakmina Ekanayake")');
     const philosophyText = page.locator('article:has-text("Clinical Philosophy") h3');
 
     await expect(doctorCard).toBeVisible();
@@ -141,7 +129,7 @@ test.describe("Homepage Hero & Navigation Responsiveness", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.waitForTimeout(1000);
 
-    const doctorCard = page.locator('article:has-text("Smile Hub Clinical Team")');
+    const doctorCard = page.locator('article:has-text("Dr. Lakmina Ekanayake")');
     const philosophyText = page.locator('article:has-text("Clinical Philosophy") h3');
 
     await expect(doctorCard).toBeVisible();

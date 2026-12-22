@@ -18,7 +18,7 @@ test.describe("About Page Responsiveness & Interaction", () => {
 
   test("should toggle accordion tabs in AboutPillars section", async ({ page }) => {
     // Check for the heading of AboutPillars
-    const title = page.locator('h2:has-text("A dental brand works better")');
+    const title = page.locator('h2:has-text("Care that is local")');
     await expect(title).toBeVisible();
 
     // Check that we have buttons for our pillars

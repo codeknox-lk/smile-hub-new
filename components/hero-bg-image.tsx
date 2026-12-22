@@ -10,7 +10,7 @@ export function HeroBgImage() {
       
       {/* Animated Image - Mirrored to place subject on the right */}
       <motion.img
-        src="/images/young-woman-drinking-coffee-dining-room.jpg"
+        src="/images/young-woman-drinking-coffee-dining-room.webp"
         alt="Happy Patient"
         className="absolute right-0 top-0 h-full w-full object-cover object-left z-0 transform scale-x-[-1]"
         animate={{ scale: [1, 1.05, 1] }}

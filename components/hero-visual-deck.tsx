@@ -13,7 +13,7 @@ export function HeroVisualDeck({ reviewSnapshot }: HeroVisualDeckProps) {
     <div className="relative flex justify-center lg:justify-end items-center px-4 lg:px-0 mt-8 lg:mt-0">
       <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-[3rem] overflow-hidden shadow-[0_30px_70px_rgba(23,94,146,0.14)] border border-white/40">
         <motion.img
-          src="/images/young-woman-drinking-coffee-dining-room.jpg"
+          src="/images/young-woman-drinking-coffee-dining-room.webp"
           alt="Happy Patient at Smile Hub"
           className="absolute inset-0 h-full w-full object-cover transform scale-x-[-1]"
           initial={{ scale: 1.15 }}
@@ -42,7 +42,7 @@ export function HeroVisualDeck({ reviewSnapshot }: HeroVisualDeckProps) {
               </div>
             ))}
           </div>
-          <p className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[color:var(--accent-deep)]">Google Rating</p>
+          <p className="text-[11px] uppercase tracking-[0.16em] font-semibold text-[color:var(--accent-deep)]">Google Rating</p>
         </div>
         <div className="mt-2.5 flex items-baseline gap-1.5">
           <p className="font-display text-4xl font-bold text-[color:var(--ink)]">

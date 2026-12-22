@@ -21,7 +21,7 @@ export type ReviewSnapshot = {
 
 const fallbackSnapshot: ReviewSnapshot = {
   rating: 5,
-  reviewCount: 77,
+  reviewCount: 98,
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Smile%20Hub%20Premium%20Dental%20Care%2C%20Kandy",
   lastUpdated: new Date().toISOString(),
@@ -31,29 +31,9 @@ const fallbackSnapshot: ReviewSnapshot = {
       author: "Upekha Atupola",
       authorMeta: "Local Guide",
       rating: 5,
-      relativeTime: "2 months ago",
+      relativeTime: "",
       text:
         "We recently booked an appointment and were blown away by how smoothly everything ran. The explanations were clear, the care felt premium, and the visit was genuinely comfortable from start to finish.",
-      sourceUrl:
-        "https://www.google.com/maps/search/?api=1&query=Smile%20Hub%20Premium%20Dental%20Care%2C%20Kandy"
-    },
-    {
-      author: "Google reviewer",
-      authorMeta: "Verified Maps review",
-      rating: 5,
-      relativeTime: "Recent",
-      text:
-        "Patients consistently highlight the warm staff, detailed explanations, and the comfort-focused environment at Smile Hub.",
-      sourceUrl:
-        "https://www.google.com/maps/search/?api=1&query=Smile%20Hub%20Premium%20Dental%20Care%2C%20Kandy"
-    },
-    {
-      author: "Google reviewer",
-      authorMeta: "Verified Maps review",
-      rating: 5,
-      relativeTime: "Recent",
-      text:
-        "The clinic experience feels modern, calm, and efficient, which is exactly the kind of reassurance patients want before treatment.",
       sourceUrl:
         "https://www.google.com/maps/search/?api=1&query=Smile%20Hub%20Premium%20Dental%20Care%2C%20Kandy"
     }
@@ -83,6 +63,8 @@ async function fetchLiveReviewSnapshot(): Promise<ReviewSnapshot> {
     );
 
     if (!response.ok) {
+      // Shows in the Vercel logs, so a rejected key is not mistaken for a missing one.
+      console.error(`Google reviews request failed: ${response.status}`);
       return fallbackSnapshot;
     }
 
@@ -131,7 +113,7 @@ async function fetchLiveReviewSnapshot(): Promise<ReviewSnapshot> {
   }
 }
 
-export const getReviewSnapshot = unstable_cache(fetchLiveReviewSnapshot, ["reviews_v4"], {
+export const getReviewSnapshot = unstable_cache(fetchLiveReviewSnapshot, ["reviews_v5"], {
   revalidate: 3600 // Refresh every 1 hour from Google Places API
 });
 

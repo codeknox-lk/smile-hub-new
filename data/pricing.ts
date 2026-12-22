@@ -60,7 +60,7 @@ export const PRICING_ITEMS: PricingItem[] = [
       "Treatment plan discussion",
       "Written fee estimate"
     ],
-    image: "/images/clinic-1.png",
+    image: "/images/why/clinical-standard.webp",
     popular: true
   },
   {
@@ -76,7 +76,7 @@ export const PRICING_ITEMS: PricingItem[] = [
       "Gum health assessment",
       "Personalized hygiene advice"
     ],
-    image: "/images/treatments/preventive.png"
+    image: "/images/treatments/preventive.webp"
   },
   {
     id: "kids-preventive",
@@ -84,14 +84,14 @@ export const PRICING_ITEMS: PricingItem[] = [
     category: "preventive",
     categoryLabel: "Protect & Smile",
     startingPrice: "LKR 4,500",
-    description: "Gentle, anxiety-free pediatric assessment with protective fluoride treatment.",
+    description: "Gentle pediatric assessment with protective fluoride treatment.",
     inclusions: [
       "Pediatric gentle exam",
       "Protective enamel fluoride application",
       "Habit & growth guidance",
-      "Anxiety-free environment"
+      "Calm, child-friendly visit"
     ],
-    image: "/images/why/comfort-care.png"
+    image: "/images/results/kids-after.webp"
   },
   {
     id: "porcelain-veneers",
@@ -100,14 +100,14 @@ export const PRICING_ITEMS: PricingItem[] = [
     categoryLabel: "Define & Smile",
     startingPrice: "LKR 55,000",
     period: "per tooth",
-    description: "Ultra-thin, custom-milled ceramic shells for flawless shape, shade, and symmetry.",
+    description: "Ultra-thin, custom-milled ceramic shells for natural shape, shade, and symmetry.",
     inclusions: [
       "Digital smile mockup preview",
       "Custom shade & translucency matching",
       "High-grade ceramic material",
       "Follow-up polish & alignment check"
     ],
-    image: "/images/treatments/cosmetic.png",
+    image: "/images/treatments/cosmetic.webp",
     popular: true
   },
   {
@@ -123,7 +123,7 @@ export const PRICING_ITEMS: PricingItem[] = [
       "Anti-sensitivity application",
       "Post-whitening care kit"
     ],
-    image: "/images/results/cosmetic-after.webp"
+    image: "/images/results/whitening-after.webp"
   },
   {
     id: "composite-bonding",
@@ -138,7 +138,7 @@ export const PRICING_ITEMS: PricingItem[] = [
       "Direct shade blending",
       "Seamless natural finish"
     ],
-    image: "/images/treatments/cosmetic.png"
+    image: "/images/results/cosmetic-after.webp"
   },
   {
     id: "dental-implants",
@@ -154,7 +154,7 @@ export const PRICING_ITEMS: PricingItem[] = [
       "Custom abutment & porcelain crown",
       "Post-op care & healing checkups"
     ],
-    image: "/images/treatments/restorative.png",
+    image: "/images/treatments/restorative.webp",
     popular: true
   },
   {
@@ -163,14 +163,14 @@ export const PRICING_ITEMS: PricingItem[] = [
     category: "restorative",
     categoryLabel: "Restore & Smile",
     startingPrice: "LKR 28,000",
-    description: "Pain-free root canal treatment to save natural tooth structure.",
+    description: "Root canal treatment under local anaesthetic to save natural tooth structure.",
     inclusions: [
       "Computerized apex locator diagnostics",
       "Gentle local anesthesia",
       "Thermafil sterile seal",
       "Core buildup restoration"
     ],
-    image: "/images/treatments/restorative.png"
+    image: "/images/hero-premium-bg.webp"
   },
   {
     id: "clear-aligners",
@@ -186,7 +186,7 @@ export const PRICING_ITEMS: PricingItem[] = [
       "Bi-weekly progress checks",
       "Final retention tray set"
     ],
-    image: "/images/treatments/orthodontics.png",
+    image: "/images/treatments/orthodontics-smile.webp",
     popular: true
   }
 ];

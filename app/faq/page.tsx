@@ -18,20 +18,20 @@ export default function FaqPage() {
     <>
       <PageHero
         eyebrow="FAQ"
-        title="Short, useful answers for patients who want clarity before they book."
-        body="The FAQ page should feel quick to scan on mobile and practical enough to reduce hesitation before a patient contacts the clinic."
+        title="Answers before you book."
+        body="Quick answers about booking, finding the clinic and our treatments. If yours isn’t here, message us on WhatsApp."
         primaryHref={quickWhatsAppMessages.general}
         primaryLabel="Ask on WhatsApp"
         secondaryHref="/book"
         secondaryLabel="Book a visit"
-        heroImage="/images/patient-1.png"
-        heroImageAlt="Happy Patient Smiling"
+        heroImage="/images/hero-premium-bg.webp"
+        heroImageAlt="Bright dental treatment room (illustrative)"
       />
 
       <SectionShell
         eyebrow="FAQs"
         title="Helpful answers, without the clutter."
-        body="This content block is ready for the clinic team to expand over time while keeping the page simple and useful."
+        body="The questions patients ask us most often."
       >
         <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr]">
           <FaqAccordion items={faqItems} />
@@ -48,7 +48,7 @@ export default function FaqPage() {
                 </p>
               </div>
 
-              <ActionLink href={quickWhatsAppMessages.general} external className="button-primary">
+              <ActionLink href={quickWhatsAppMessages.general} external className="button-primary justify-center">
                 <MessageCircleMore className="h-4 w-4" />
                 Ask on WhatsApp
               </ActionLink>

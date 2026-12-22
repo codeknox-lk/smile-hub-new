@@ -8,8 +8,9 @@ import {
   CheckCircle2, 
   Clock, 
   Users,
-  Heart
+  ShieldCheck
 } from "lucide-react";
+import { HeroVideo } from "@/components/hero-video";
 import { ActionLink } from "@/components/action-link";
 import { quickWhatsAppMessages, siteSettings } from "@/data/site";
 import type { ReviewSnapshot } from "@/lib/reviews";
@@ -20,99 +21,80 @@ interface HeroModernHealthProps {
 
 export function HeroModernHealth({ reviewSnapshot }: HeroModernHealthProps) {
   return (
-    <section className="relative min-h-[95dvh] flex items-end md:items-center justify-center overflow-hidden bg-[color:var(--background)] -mt-24 lg:-mt-28 pt-24 lg:pt-28 pb-8 lg:pb-10">
+    <section className="relative min-h-[92svh] lg:min-h-[86vh] flex items-end lg:items-center justify-center overflow-hidden bg-[color:var(--background)] -mt-24 lg:-mt-28 pt-24 lg:pt-28 pb-28 md:pb-10">
       
       {/* 1. Cinematic Background Backdrop (Bright Mode) - True Disappearing Bottom Mask */}
-      <div className="absolute inset-0 z-0 select-none pointer-events-none" style={{ WebkitMaskImage: "linear-gradient(to bottom, black 60%, transparent 100%)", maskImage: "linear-gradient(to bottom, black 60%, transparent 100%)" }}>
+      <div className="absolute inset-0 select-none" >
         
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.5 }}
-          className="absolute inset-0 h-full w-full overflow-hidden"
-        >
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/images/hero-bright-bg-ai.png"
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: "center 15%" }}
-          >
-            <source src="/images/hero-video-compressed.m4v" type="video/mp4" />
-          </video>
-        </motion.div>
+        <HeroVideo mediaClassName="absolute inset-x-0 top-0 h-[46%] sm:h-[54%] lg:h-full w-full object-cover object-[50%_20%] lg:object-[center_25%]" />
 
         {/* Crisp Gradient Overlays for High-Definition Clarity & Text Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/40 to-transparent/10 z-10" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--background)]/30 via-transparent to-transparent z-10" />
+        <div className="absolute inset-x-0 top-0 h-[calc(46%+2px)] sm:h-[calc(54%+2px)] bg-gradient-to-t from-[color:var(--background)] via-[color:var(--background)]/70 via-40% to-transparent z-10 pointer-events-none lg:hidden" />
+        <div className="pointer-events-none absolute inset-0 z-10 hidden bg-gradient-to-r from-[#f3f9fe] via-[#f3f9fe]/90 to-transparent xl:via-[#f3f9fe]/75 lg:block" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-40 bg-gradient-to-t from-[color:var(--background)] to-transparent lg:block" />
       </div>
 
       {/* 2. Main Content Container */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-30 flex flex-col justify-end md:justify-center min-h-[80vh] lg:min-h-[72vh] pb-0 md:pb-0">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 pointer-events-none relative z-30 flex flex-col justify-end pt-36 [&_a]:pointer-events-auto sm:pt-12 lg:justify-center lg:pt-0 lg:min-h-[64vh] pb-0 md:pb-0">
         
-        <div className="max-w-4xl mx-auto lg:mx-0">
+        <div className="max-w-4xl">
           {/* Eyebrow Signal */}
           <motion.div 
             className="flex items-center gap-3 mb-2"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.5 }}
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ delay: 0 }}
           >
-            <div className="h-[2px] w-12 bg-[color:var(--accent-strong)]" />
-            <p className="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.4em] text-[color:var(--accent-strong)]">
-              SMILE HUB PREMIUM DENTAL CARE
+            <div className="h-[2px] w-6 shrink-0 sm:w-12 bg-[color:var(--accent-strong)]" />
+            <p className="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.12em] sm:tracking-[0.25em] text-[color:var(--accent-strong)]">
+              Smile Hub Premium Dental Care
             </p>
           </motion.div>
 
           {/* Headline */}
           <motion.h1 
             className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.5rem] font-bold leading-[1.1] lg:leading-[0.95] tracking-tight text-[color:var(--ink)] mb-2 lg:mb-3 drop-shadow-sm text-balance"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.6 }}
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0 }}
           >
             Defining Your Perfect Smile,<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[color:var(--accent-strong)] to-[color:var(--accent)] font-serif italic font-light pr-2 lg:pr-4 pb-2">Precisely.</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[color:var(--accent-deep)] to-[#1c8fc4] font-serif italic font-light pr-2 lg:pr-4 pb-2">Precisely.</span>
           </motion.h1>
 
           {/* Sub-Headline */}
           <motion.h2 
-            className="font-display text-base sm:text-xl lg:text-2xl font-semibold tracking-tight text-[color:var(--accent-strong)] mb-3 lg:mb-4 drop-shadow-sm text-balance"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.75 }}
+            className="font-display text-base sm:text-xl lg:text-2xl font-semibold tracking-tight text-[color:var(--accent-deep)] mb-3 lg:mb-4 drop-shadow-sm text-balance"
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0 }}
           >
-            Premium Digital Dentistry in the Heart of Kandy
+            Your dentist on Peradeniya Road, Kandy
           </motion.h2>
 
           {/* Body Text */}
           <motion.div 
             className="relative inline-block max-w-xl lg:max-w-2xl group"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.9 }}
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0 }}
           >
             <p className="text-sm sm:text-base lg:text-[1.05rem] leading-relaxed text-[color:var(--ink)]/85 font-medium relative text-pretty drop-shadow-sm">
-              Experience a new standard of clinical excellence at Smile Hub Premium Dental Care. 
-              Combining advanced digital diagnostics with a calming, patient-first environment, 
-              our experienced team of dental surgeons and specialists provides trusted, precise, 
-              and transparent care from your first consultation to your final result.
+              Family, cosmetic, implant and orthodontic care in a calm, modern clinic. We explain every option in plain language and give you a written estimate before treatment starts.
             </p>
           </motion.div>
 
           <motion.div 
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 lg:gap-4 mt-6 lg:mt-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 1.05 }}
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0 }}
           >
             <ActionLink 
               href="/book" 
               className="group inline-flex items-center gap-3 justify-center rounded-full bg-[color:var(--ink)] px-5 lg:px-7 py-3 lg:py-3.5 text-base font-bold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_15px_40px_rgba(11,25,44,0.3)] active:scale-95 shadow-md border border-[color:var(--ink)] w-full sm:w-auto"
             >
-              <CalendarDays className="h-5 w-5 text-[color:var(--accent-strong)] transition-colors duration-300 group-hover:text-white" />
+              <CalendarDays className="h-5 w-5 text-[color:var(--accent-soft)]" />
               Book Consultation
             </ActionLink>
 
@@ -129,10 +111,10 @@ export function HeroModernHealth({ reviewSnapshot }: HeroModernHealthProps) {
 
         {/* 3. Trust Signals (Light Mode) */}
         <motion.div 
-          className="mt-4 lg:mt-5 grid grid-cols-3 gap-2 sm:gap-6 lg:gap-8 border-t border-[color:var(--line)]/80 pt-3 lg:pt-4 relative z-30"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
+          className="mt-4 lg:mt-5 lg:max-w-3xl grid grid-cols-3 gap-2 sm:gap-6 lg:gap-8 border-t border-[color:var(--line)]/80 pt-3 lg:pt-4 relative z-30"
+          initial={{ y: 14 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.8, delay: 0 }}
         >
           {/* Signal 1: Reviews */}
           <div className="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-4 group">
@@ -145,7 +127,7 @@ export function HeroModernHealth({ reviewSnapshot }: HeroModernHealthProps) {
                   <Star key={i} className="h-3 w-3 sm:h-4 sm:w-4 fill-current" />
                 ))}
               </div>
-              <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)] mt-1">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[color:var(--muted)] mt-1">
                 {reviewSnapshot?.reviewCount || "60+"} Google Reviews
               </p>
             </div>
@@ -158,28 +140,27 @@ export function HeroModernHealth({ reviewSnapshot }: HeroModernHealthProps) {
             </div>
             <div>
               <p className="text-xs sm:text-sm font-bold text-[color:var(--ink)] leading-tight">Flexible Booking</p>
-              <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-[color:var(--accent-strong)] mt-0.5 sm:mt-1">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[color:var(--accent-strong)] mt-0.5 sm:mt-1">
                 Weekend Slots
               </p>
             </div>
           </div>
 
-          {/* Signal 3: Comfort Promise */}
+          {/* Signal 3: Registration */}
           <div className="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-4 group">
-             <div className="flex h-10 w-10 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-rose-50 shadow-sm border border-rose-100 text-rose-500 transition-transform group-hover:scale-105">
-              <Heart className="h-5 w-5 sm:h-6 sm:w-6" />
+             <div className="flex h-10 w-10 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-emerald-50 shadow-sm border border-emerald-100 text-emerald-700 transition-transform group-hover:scale-105">
+              <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-bold text-[color:var(--ink)] leading-tight">Comfort-First</p>
-              <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)] mt-0.5 sm:mt-1">
-                Gentle & Reassuring
+              <p className="text-xs sm:text-sm font-bold text-[color:var(--ink)] leading-tight">Govt. approved</p>
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[color:var(--muted)] mt-0.5 sm:mt-1">
+                Registered {siteSettings.registrationYear}
               </p>
             </div>
           </div>
         </motion.div>
       </div>
 
-      <div className="absolute inset-0 z-40 pointer-events-none opacity-[0.02] mix-blend-multiply bg-[url('data:image/svg+xml,%3Csvg%20viewBox=%220%200%20200%20200%22%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter%20id=%22noiseFilter%22%3E%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.65%22%20numOctaves=%223%22%20stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect%20width=%22100%25%22%20height=%22100%25%22%20filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')] bg-repeat" />
     </section>
   );
 }

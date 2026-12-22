@@ -4,7 +4,7 @@ import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-type ActionLinkProps = {
+type ActionLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick"> & {
   href: string;
   children: React.ReactNode;
   className?: string;
@@ -19,7 +19,8 @@ export function ActionLink({
   className,
   eventName,
   eventPayload,
-  external
+  external,
+  ...rest
 }: ActionLinkProps) {
   const isAnchorLink = href.startsWith("#");
   const isProtocolLink =
@@ -38,6 +39,7 @@ export function ActionLink({
   if (external || isProtocolLink) {
     return (
       <a
+        {...rest}
         href={href}
         target={href.startsWith("http") ? "_blank" : undefined}
         rel={href.startsWith("http") ? "noreferrer" : undefined}
@@ -50,7 +52,7 @@ export function ActionLink({
   }
 
   return (
-    <Link href={href} onClick={handleClick} className={cn(className)}>
+    <Link {...rest} href={href} onClick={handleClick} className={cn(className)}>
       {children}
     </Link>
   );

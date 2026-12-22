@@ -61,7 +61,7 @@ export function ScrollingFeatureShowcase({ slides }: { slides: SlideItem[] }) {
         <div className="mb-8 pl-2">
           <div className="flex items-center gap-3 mb-2">
             <div className="h-px w-6 bg-[color:var(--accent-strong)]" />
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
               The Process
             </p>
           </div>
@@ -77,7 +77,7 @@ export function ScrollingFeatureShowcase({ slides }: { slides: SlideItem[] }) {
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="h-px w-4 bg-[color:var(--accent-strong)]" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
                 Step 0{index + 1}
               </p>
             </div>
@@ -125,7 +125,7 @@ export function ScrollingFeatureShowcase({ slides }: { slides: SlideItem[] }) {
               >
                 <div className="flex items-center gap-3 mb-2">
                   <div className="h-px w-8 bg-[color:var(--accent-strong)]" />
-                  <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
                     The Process
                   </p>
                 </div>
@@ -179,7 +179,7 @@ export function ScrollingFeatureShowcase({ slides }: { slides: SlideItem[] }) {
                   >
                     <div className="flex items-center gap-3 mb-3">
                       <div className="h-px w-6 bg-[color:var(--accent-strong)]" />
-                      <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
                         Step 0{index + 1}
                       </p>
                     </div>

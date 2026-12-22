@@ -5,9 +5,9 @@ import { galleryItems, quickWhatsAppMessages } from "@/data/site";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Gallery",
+  title: "Clinic Photos",
   description:
-    "Preview the Smile Hub clinic atmosphere, patient journey touchpoints, and the premium visual system built for real clinic photography.",
+    "See inside Smile Hub: photos of our reception, waiting lounge and clinic on Peradeniya Road, Kandy.",
   path: "/gallery"
 });
 
@@ -21,20 +21,16 @@ export default function GalleryPage() {
             Our <span className="font-serif italic font-light text-[color:var(--accent-strong)]">Space.</span>
           </>
         }
-        body="A modern, calming environment designed around your comfort and clinical excellence."
+        body="A modern, calming environment designed around your comfort."
         primaryHref={quickWhatsAppMessages.general}
         primaryLabel="Ask about the clinic"
         secondaryHref="/contact"
         secondaryLabel="View contact info"
         images={[
-          { src: "/images/clinic-1.png", alt: "Modern Clinic Interior" },
-          { src: "/images/patient-1.png", alt: "Happy Patient" },
-          { src: "/images/doctor-1.png", alt: "Smile Hub Doctor" },
-          { src: "/images/treatments/cosmetic.png", alt: "Cosmetic Dentistry" },
-          { src: "/images/why/comfort-care.png", alt: "Comfort Care" },
-          { src: "/images/hero-premium-bg.png", alt: "Premium Dental Care" },
-          { src: "/images/treatments/preventive.png", alt: "Preventive Care" },
-          { src: "/images/why/clinical-standard.png", alt: "Clinical Standard" }
+          { src: "/images/clinic-reception.webp", alt: "Smile Hub reception desk" },
+          { src: "/images/clinic-lounge.webp", alt: "Waiting lounge" },
+          { src: "/images/clinic-signature.webp", alt: "Wall sign reading Defining the Perfect Smile. Precisely." },
+          { src: "/images/clinic-desk.webp", alt: "Marble reception desk with orchid" }
         ]}
       />
 

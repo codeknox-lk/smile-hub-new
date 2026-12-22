@@ -22,7 +22,8 @@ export function BeforeAfterSlider({
   }
 
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2.2rem] border border-white/80 bg-[linear-gradient(135deg,rgba(44,127,189,0.1)_0%,rgba(255,255,255,0.95)_45%,rgba(166,224,246,0.3)_100%)] shadow-[0_22px_65px_rgba(22,88,138,0.12)]">
+    <figure className="m-0">
+    <div className="relative focus-within:ring-4 focus-within:ring-[color:var(--accent)] aspect-[4/3] w-full overflow-hidden rounded-[2.2rem] border border-white/80 bg-[linear-gradient(135deg,rgba(44,127,189,0.1)_0%,rgba(255,255,255,0.95)_45%,rgba(166,224,246,0.3)_100%)] shadow-[0_22px_65px_rgba(22,88,138,0.12)]">
       {/* Before Image or Placeholder */}
       <div className="absolute inset-0">
         {beforeImage && (
@@ -33,8 +34,9 @@ export function BeforeAfterSlider({
             loading="lazy"
           />
         )}
-        <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 rounded-full border border-white/80 bg-white/84 px-2.5 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--accent-deep)] shadow-[0_8px_20px_rgba(23,94,146,0.06)]">
-          {beforeLabel}
+        <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 rounded-full border border-white/80 bg-white/84 px-2.5 py-1 sm:px-4 sm:py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--accent-deep)] shadow-[0_8px_20px_rgba(23,94,146,0.06)]">
+          <span className="sm:hidden">Before</span>
+          <span className="hidden sm:inline">{beforeLabel}</span>
         </div>
       </div>
 
@@ -51,8 +53,9 @@ export function BeforeAfterSlider({
             loading="lazy"
           />
         )}
-        <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 rounded-full border border-white/80 bg-white/84 px-2.5 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_8px_20px_rgba(23,94,146,0.06)] bg-[linear-gradient(135deg,var(--accent-strong)_0%,var(--accent-deep)_100%)]">
-          {afterLabel}
+        <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 rounded-full border border-white/80 bg-white/84 px-2.5 py-1 sm:px-4 sm:py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_8px_20px_rgba(23,94,146,0.06)] bg-[linear-gradient(135deg,var(--accent-strong)_0%,var(--accent-deep)_100%)]">
+          <span className="sm:hidden">After</span>
+          <span className="hidden sm:inline">{afterLabel}</span>
         </div>
       </div>
 
@@ -88,9 +91,13 @@ export function BeforeAfterSlider({
         max="100"
         value={position}
         onChange={handleResize}
-        className="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
+        className="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0 [touch-action:pan-y]"
         aria-label="Adjust Before and After view ratio"
       />
     </div>
+    <figcaption className="mt-3 text-center text-xs font-semibold text-[color:var(--muted)]">
+      Illustrative images, not Smile Hub patient results.
+    </figcaption>
+    </figure>
   );
 }

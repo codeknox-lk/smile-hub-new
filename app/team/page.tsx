@@ -5,7 +5,7 @@ import { quickWhatsAppMessages } from "@/data/site";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Our Clinical Team | Smile Hub Kandy",
+  title: "Our Dentists in Kandy",
   description: "Meet the experienced, compassionate dentists and specialists behind Smile Hub Dental Care in Kandy.",
   path: "/team"
 });
@@ -23,13 +23,13 @@ export default function TeamPage() {
             </span>
           </span>
         }
-        body="Our doctors combine advanced international training with a gentle, patient-first philosophy. We take the time to explain every procedure in plain language so you feel completely at ease."
+        body="Our doctors combine clinical training with a gentle, patient-first philosophy. We take the time to explain every procedure in plain language so you feel completely at ease."
         primaryHref={quickWhatsAppMessages.general}
         primaryLabel="Talk with our team"
         secondaryHref="/book"
         secondaryLabel="Schedule a consultation"
-        heroImage="/images/about-hero-doctor.png"
-        heroImageAlt="Smile Hub Clinical Team"
+        heroImage="/images/why/clinical-standard.webp"
+        heroImageAlt="Dentists treating a patient (illustrative)"
       />
 
       <SectionShell

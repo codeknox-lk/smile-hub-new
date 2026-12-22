@@ -77,7 +77,7 @@ export function BookHero({
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-12"
         >
-          <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)] mb-4 sm:mb-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)] mb-4 sm:mb-6">
             Secure Your Spot
           </p>
           <h1 className="font-display text-4xl sm:text-6xl md:text-[5rem] font-semibold leading-[1.05] tracking-tight text-[color:var(--ink)] text-balance">
@@ -108,7 +108,7 @@ export function BookHero({
                 </div>
                 <h2 className="mb-2 sm:mb-3 text-2xl sm:text-4xl font-bold tracking-tight text-[color:var(--ink)]">Fastest: WhatsApp</h2>
                 <p className="text-[color:var(--muted)] font-medium max-w-[320px] text-sm sm:text-lg leading-relaxed mix-blend-multiply">
-                  Send us a quick message. Our front desk typically replies within 5 minutes.
+                  Send us a quick message. Our front desk will reply as soon as they can.
                 </p>
               </div>
 

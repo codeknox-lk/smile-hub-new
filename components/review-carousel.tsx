@@ -76,7 +76,7 @@ export function ReviewCarousel({ snapshot }: ReviewCarouselProps) {
              <Star className="h-4 w-4 fill-[color:var(--accent)] text-[color:var(--accent)]" />
           </div>
           <div className="text-sm font-medium text-[color:var(--muted)]">
-            Based on {liveSnapshot.reviewCount}+ reviews on Google
+            Based on {liveSnapshot.reviewCount} reviews on Google
           </div>
         </div>
         <ActionLink
@@ -131,7 +131,7 @@ export function ReviewCarousel({ snapshot }: ReviewCarouselProps) {
                          <Star key={i} className={`w-4 h-4 ${i < currentReview.rating ? "fill-current" : "text-gray-300"}`} />
                        ))}
                      </div>
-                     <span className="text-sm text-[color:var(--muted)]">• {currentReview.relativeTime}</span>
+                     {currentReview.relativeTime ? <span className="text-sm text-[color:var(--muted)]">• {currentReview.relativeTime}</span> : null}
                    </div>
                  </div>
                </div>
@@ -150,7 +150,7 @@ export function ReviewCarousel({ snapshot }: ReviewCarouselProps) {
       </div>
 
       {/* Navigation Controls */}
-      <div className="mt-8 sm:mt-16 flex items-center justify-between w-full px-4 sm:px-0 sm:justify-start sm:w-auto sm:gap-4">
+      <div hidden={reviews.length < 2} className="mt-8 sm:mt-16 flex items-center justify-between w-full px-4 sm:px-0 sm:justify-start sm:w-auto sm:gap-4">
         <button 
           onClick={prevReview}
           className="order-1 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-[color:var(--line)] bg-white text-[color:var(--ink)] hover:border-[color:var(--accent-strong)] hover:text-[color:var(--accent-strong)] transition-all shadow-sm shrink-0"

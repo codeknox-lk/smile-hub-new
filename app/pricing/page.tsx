@@ -7,7 +7,7 @@ import { quickWhatsAppMessages } from "@/data/site";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Treatment Pricing & Transparent Fees",
+  title: "Dental Prices in Kandy",
   description: "Transparent fee guide for dental treatments at Smile Hub Dental Care Kandy. No surprise fees, no hidden costs.",
   path: "/pricing"
 });
@@ -30,7 +30,7 @@ export default function PricingPage() {
         primaryLabel="Ask about pricing via WhatsApp"
         secondaryHref="/book"
         secondaryLabel="Book a consultation"
-        heroImage="/images/clinic-1.png"
+        heroImage="/images/why/comfort-care.webp"
         heroImageAlt="Smile Hub Treatment Pricing"
       />
 

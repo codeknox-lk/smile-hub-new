@@ -9,28 +9,28 @@ import { ScrollingFeatureShowcase } from "@/components/ui/interactive-scrolling-
 
 const processImagesBySlug: Record<string, string[]> = {
   "preventive-care": [
-    "/images/doctor-1.png",
-    "/images/treatments/preventive.png",
-    "/images/clinic-1.png",
-    "/images/why/clinical-standard.png"
+    "/images/clinic-lounge.webp",
+    "/images/treatments/preventive.webp",
+    "/images/clinic-reception.webp",
+    "/images/why/clinical-standard.webp"
   ],
   "restorative-care": [
-    "/images/doctor-1.png",
-    "/images/treatments/restorative.png",
-    "/images/clinic-1.png",
-    "/images/why/comfort-care.png"
+    "/images/clinic-lounge.webp",
+    "/images/treatments/restorative.webp",
+    "/images/clinic-reception.webp",
+    "/images/why/comfort-care.webp"
   ],
   "cosmetic-dentistry": [
-    "/images/doctor-1.png",
-    "/images/treatments/cosmetic.png",
-    "/images/results/whitening-after.png",
-    "/images/why/clinical-standard.png"
+    "/images/clinic-lounge.webp",
+    "/images/treatments/cosmetic.webp",
+    "/images/results/whitening-after.webp",
+    "/images/why/clinical-standard.webp"
   ],
   "orthodontics": [
-    "/images/doctor-1.png",
-    "/images/treatments/orthodontics.png",
-    "/images/clinic-1.png",
-    "/images/why/comfort-care.png"
+    "/images/clinic-lounge.webp",
+    "/images/treatments/orthodontics-smile.webp",
+    "/images/clinic-reception.webp",
+    "/images/why/comfort-care.webp"
   ]
 };
 
@@ -151,7 +151,7 @@ export default async function TreatmentDetailPage({ params }: TreatmentDetailPag
     return {
       title: step,
       description: getStepDescription(idx, slug),
-      image: images[idx] || "/images/clinic-1.png",
+      image: images[idx] || "/images/clinic-reception.webp",
       bgColor: bgColors[idx % bgColors.length],
       textColor: "#0b3551"
     };
@@ -177,7 +177,7 @@ export default async function TreatmentDetailPage({ params }: TreatmentDetailPag
           <div className="max-w-4xl">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-[color:var(--accent-strong)]" />
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[color:var(--accent-strong)]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[color:var(--accent-strong)]">
                 {treatment.heroTag}
               </p>
             </div>
@@ -211,7 +211,7 @@ export default async function TreatmentDetailPage({ params }: TreatmentDetailPag
       {/* 2. Ideal For Typographical Hook */}
       <section className="py-24 sm:py-32 bg-[color:var(--background)] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--accent-strong)] mb-8">Who this is for</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[color:var(--accent-strong)] mb-8">Who this is for</p>
           <div className="text-left max-w-5xl">
             <TypewriterEffect 
               words={words} 
@@ -229,7 +229,7 @@ export default async function TreatmentDetailPage({ params }: TreatmentDetailPag
         
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <div className="mb-16">
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--accent-strong)] mb-4">The Benefits</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[color:var(--accent-strong)] mb-4">The Benefits</p>
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-[color:var(--ink)]">
               Why patients <span className="font-serif italic font-light text-[color:var(--accent-strong)]">choose this</span>
             </h2>

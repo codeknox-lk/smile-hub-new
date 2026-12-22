@@ -8,7 +8,7 @@ interface AnimatedCounterProps {
 }
 
 export function AnimatedCounter({ value, duration = 1500 }: AnimatedCounterProps) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(value);
   const elementRef = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
 

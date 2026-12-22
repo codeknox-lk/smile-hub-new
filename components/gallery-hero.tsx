@@ -72,19 +72,19 @@ export function GalleryHero({
 
   return (
     <section
-      className="relative overflow-hidden border-b-0 min-h-[95vh] flex items-center -mt-24 pt-24 lg:-mt-28 lg:pt-28"
+      className="relative overflow-hidden border-b-0 min-h-[88svh] lg:min-h-[82vh] flex items-center -mt-24 pt-24 lg:-mt-28 lg:pt-28"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
       {/* Frosted Glass Ambient Background */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[color:var(--background)]">
         <img
-          src="/images/clinic-1.png"
+          src="/images/clinic-reception.webp"
           alt="Clinic Ambient"
-          className="absolute inset-0 w-full h-full object-cover scale-105 opacity-100 mix-blend-luminosity"
+          className="absolute inset-0 w-full h-full object-cover scale-105 opacity-100 "
         />
         <div className="absolute inset-0 bg-[color:var(--background)]/10 backdrop-blur-[4px] saturate-110" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--background)]/90 via-[color:var(--background)]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--background)] via-[color:var(--background)]/85 to-[color:var(--background)]/40" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[color:var(--background)] to-transparent" />
       </div>
 
@@ -103,14 +103,14 @@ export function GalleryHero({
             animate={{ y: [0, -6, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           >
-            <span className="text-[10px] uppercase tracking-widest text-[color:var(--ink)] font-bold">✦ Immersive Experience</span>
+            <span className="text-[11px] uppercase tracking-widest text-[color:var(--ink)] font-bold">✦ Immersive Experience</span>
           </motion.div>
 
           {/* Kicker */}
           <p className="section-kicker drop-shadow-sm mb-4">{eyebrow}</p>
 
           {/* Heading */}
-          <h1 className="text-balance font-display text-5xl leading-[1.02] text-[color:var(--ink)] md:text-7xl lg:text-8xl tracking-tight">
+          <h1 className="text-balance font-display text-5xl font-semibold leading-[1.02] text-[color:var(--ink)] md:text-6xl lg:text-7xl tracking-tight">
             {title}
           </h1>
 
@@ -141,28 +141,12 @@ export function GalleryHero({
                     </motion.div>
                   );
                 })}
-                {/* Decorative camera badge */}
-                <div className="absolute -bottom-6 -left-2 bg-white rounded-full p-4 shadow-xl z-40 border border-[color:var(--line)]">
-                  <div className="bg-[color:var(--surface-overlay)] text-[color:var(--accent-deep)] rounded-full h-12 w-12 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-                  </div>
-                </div>
               </div>
-            </div>
-            {/* Progress bar */}
-            <div className="mt-10 mx-auto w-32 h-[3px] bg-black/5 rounded-full overflow-hidden">
-              <motion.div
-                key={currentIndex}
-                className="h-full bg-gradient-to-r from-[color:var(--accent-strong)] to-[color:var(--accent)]"
-                initial={{ width: "0%" }}
-                animate={{ width: "100%" }}
-                transition={{ duration: 5, ease: "linear" }}
-              />
             </div>
           </div>
 
           {/* Body */}
-          <p className="mt-6 max-w-xl text-xl leading-relaxed text-[color:var(--muted)] font-medium drop-shadow-sm">{body}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[color:var(--ink)] font-medium drop-shadow-sm">{body}</p>
 
           {/* CTAs */}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -218,25 +202,8 @@ export function GalleryHero({
                   </motion.div>
                 );
               })}
-              {/* Decorative camera badge */}
-              <div className="absolute -bottom-6 -left-2 sm:-left-6 bg-white rounded-full p-4 shadow-xl z-40 border border-[color:var(--line)]">
-                <div className="bg-[color:var(--surface-overlay)] text-[color:var(--accent-deep)] rounded-full h-12 w-12 flex items-center justify-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-                </div>
-              </div>
             </div>
           </motion.div>
-
-          {/* Progress Indicator */}
-          <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 w-32 h-[3px] bg-black/5 rounded-full overflow-hidden">
-            <motion.div
-              key={currentIndex}
-              className="h-full bg-gradient-to-r from-[color:var(--accent-strong)] to-[color:var(--accent)]"
-              initial={{ width: "0%" }}
-              animate={{ width: "100%" }}
-              transition={{ duration: 5, ease: "linear" }}
-            />
-          </div>
         </div>
       </div>
     </section>

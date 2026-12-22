@@ -18,34 +18,24 @@ interface AboutDoctorProps {
 export function AboutDoctor({ eyebrow, name, role, quote, body, credentials, image, signatureText }: AboutDoctorProps) {
   return (
     <section className="relative w-full py-16 md:py-24 lg:py-32 bg-white overflow-hidden border-t border-[color:var(--line)]/80">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
         
         <div className="flex flex-col lg:flex-row items-center">
           
           {/* Left: Portrait image */}
           <div className="relative w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] lg:w-[50%] xl:w-[45%] mx-auto lg:mx-0 aspect-[1.1] sm:aspect-square lg:aspect-[3/4] rounded-[2rem] lg:rounded-[2.5rem] overflow-hidden bg-[color:var(--surface)] shadow-xl lg:shadow-2xl z-0">
-            <img 
+            <img loading="lazy" decoding="async" 
               src={image} 
-              alt={name}
+              alt="Smile Hub clinic interior"
               className="w-full h-full object-cover object-[center_top] saturate-[0.95]"
             />
             <div className="absolute inset-0 bg-[color:var(--accent)]/5 mix-blend-color pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--ink)]/10 to-transparent pointer-events-none" />
-            
-            {/* Floating Credential Badge */}
-            <div className="absolute bottom-6 left-6 right-6 sm:right-auto bg-white/80 backdrop-blur-xl border border-white/50 p-4 rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.1)] flex items-center gap-4">
-              <div className="bg-[color:var(--accent-strong)] text-white font-bold h-12 w-12 flex items-center justify-center rounded-xl text-xl shadow-inner">
-                15+
-              </div>
-              <div className="text-[10px] uppercase tracking-widest font-bold text-[color:var(--ink)] leading-tight">
-                Years Clinical<br/>Excellence
-              </div>
-            </div>
           </div>
 
           {/* Right: The Letter / Bio */}
           <div className="relative z-10 w-full lg:w-[55%] xl:w-[60%] lg:-ml-12 -mt-8 lg:mt-0 bg-white lg:bg-white/95 lg:backdrop-blur-xl p-6 sm:p-10 lg:p-16 rounded-[2rem] lg:rounded-[2.5rem] shadow-[0_20px_60px_rgba(22,88,138,0.08)] border border-[color:var(--line)] mx-2 lg:mx-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)] mb-6 sm:mb-8">
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)] mb-6 sm:mb-8">
               {eyebrow}
             </p>
             

@@ -31,15 +31,15 @@ export default async function AboutPage() {
         primaryLabel="Ask a question"
         secondaryHref="/book"
         secondaryLabel="Book consultation"
-        image="/images/clinic-1.png"
-        imageAlt="Smile Hub Clinic Reception"
+        image="/images/clinic-lounge.webp"
+        imageAlt="Smile Hub waiting lounge in Kandy"
       />
 
       <AboutPillars
         eyebrow="Clinic story"
         title={
           <>
-            A dental brand works better when it feels local, clear, and genuinely <span className="font-serif italic font-light text-[color:var(--accent-strong)]">patient-first.</span>
+            Care that is local, clear and genuinely <span className="font-serif italic font-light text-[color:var(--accent-strong)]">patient-first.</span>
           </>
         }
       />
@@ -70,13 +70,13 @@ export default async function AboutPage() {
           "Comfort-focused consultations",
           "Comprehensive treatment planning"
         ]}
-        image="/images/patient-1.png"
+        image="/images/clinic-desk.webp"
       />
 
       <section className="bg-[color:var(--surface)] py-16 md:py-24 lg:py-32">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
           <div className="mb-12">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
               Patient Voices
             </p>
             <h2 className="mt-4 font-display text-4xl sm:text-5xl font-semibold leading-[1.05] tracking-tight text-[color:var(--ink)]">

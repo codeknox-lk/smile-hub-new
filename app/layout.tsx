@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { ChatLauncher } from "@/components/chat-launcher";
 import { MobileActionDock } from "@/components/mobile-action-dock";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SplashScreen } from "@/components/splash-screen";
-import { siteSettings } from "@/data/site";
+import { openingSchedule, siteSettings } from "@/data/site";
 import { siteMeta } from "@/lib/seo";
 import "./globals.css";
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f0e8"
+  themeColor: "#0f2a4a"
 };
 
 const localBusinessSchema = {
@@ -38,11 +39,16 @@ const localBusinessSchema = {
     addressLocality: "Kandy",
     addressCountry: "LK"
   },
-  openingHoursSpecification: siteSettings.serviceHours.map((item) => ({
+  image: `${siteMeta.siteUrl}/opengraph-image.jpg`,
+  priceRange: "LKR",
+  hasMap: siteSettings.googleMapsUrl,
+  openingHoursSpecification: openingSchedule.map((s) => ({
     "@type": "OpeningHoursSpecification",
-    description: `${item.label}: ${item.value}`
+    dayOfWeek: s.days.map((d) => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d]),
+    opens: `${String(s.open).padStart(2, "0")}:00`,
+    closes: `${String(s.close).padStart(2, "0")}:00`
   })),
-  sameAs: [siteSettings.facebookUrl, siteSettings.instagramUrl, siteSettings.googleMapsUrl]
+  sameAs: [siteSettings.facebookUrl, siteSettings.instagramUrl, siteSettings.tiktokUrl, siteSettings.youtubeUrl].filter(Boolean)
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -51,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-bold">Skip to content</a>
         {gaId ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
@@ -62,17 +69,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Script>
           </>
         ) : null}
-        <Script
-          id="local-business-schema"
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <SplashScreen />
         <div className="relative isolate min-h-screen">
           <SiteHeader />
-          <main className="overflow-x-clip">{children}</main>
+          <main id="main" className="overflow-x-clip">{children}</main>
           <SiteFooter />
           <MobileActionDock />
+          <ChatLauncher />
         </div>
       </body>
     </html>

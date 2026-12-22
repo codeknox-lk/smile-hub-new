@@ -20,7 +20,7 @@ export function HeroCentered({ reviewSnapshot }: HeroCenteredProps) {
         <div className="absolute inset-0 bg-black/15 z-10" /> {/* Ambient darkening */}
         
         <motion.img
-          src="/images/young-woman-drinking-coffee-dining-room.jpg"
+          src="/images/young-woman-drinking-coffee-dining-room.webp"
           alt="Happy Patient at Smile Hub"
           className="absolute inset-0 h-full w-full object-cover transform scale-x-[-1]"
           initial={{ scale: 1.05 }}
@@ -99,7 +99,7 @@ export function HeroCentered({ reviewSnapshot }: HeroCenteredProps) {
                   </div>
                   <div className="mt-4">
                     <p className="text-sm font-bold text-white tracking-wide">{item.title}</p>
-                    <p className="text-[10px] text-white/70 mt-0.5 line-clamp-1">{item.desc}</p>
+                    <p className="text-[11px] text-white/70 mt-0.5 line-clamp-1">{item.desc}</p>
                   </div>
                 </div>
               ))}

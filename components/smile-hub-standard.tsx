@@ -1,73 +1,31 @@
-"use client";
+import { Cpu, Heart, ShieldCheck, Sparkles } from "lucide-react";
 
-import DisplayCards from "@/components/ui/display-cards";
-import { Sparkles, ShieldCheck, Heart, Cpu } from "lucide-react";
-
-const standardCards = [
-  {
-    icon: <Sparkles className="size-4 text-[color:var(--accent-strong)]" />,
-    title: "Anxiety-Free Atmosphere",
-    description: "Specially designed interiors crafted to help you completely unwind and feel at ease.",
-    date: "01 / Atmosphere",
-    titleClassName: "text-[color:var(--ink)] font-bold",
-  },
-  {
-    icon: <ShieldCheck className="size-4 text-[color:var(--accent-strong)]" />,
-    title: "Uncompromising Sterility",
-    description: "The highest international hygiene protocols for your absolute clinical safety.",
-    date: "02 / Sterility",
-    titleClassName: "text-[color:var(--ink)] font-bold",
-  },
-  {
-    icon: <Heart className="size-4 text-[color:var(--accent-strong)]" />,
-    title: "Compassionate Care",
-    description: "A highly trained, empathetic dental team focused entirely on your well-being.",
-    date: "03 / Compassion",
-    titleClassName: "text-[color:var(--ink)] font-bold",
-  },
-  {
-    icon: <Cpu className="size-4 text-[color:var(--accent-strong)]" />,
-    title: "Precision Technology",
-    description: "Integrating advanced digital systems for accurate diagnostics and predictable, flawless results.",
-    date: "04 / Precision",
-    titleClassName: "text-[color:var(--ink)] font-bold",
-  },
+const standards = [
+  { icon: Sparkles, title: "Calm atmosphere", body: "Warm interiors designed to help you relax and feel at ease." },
+  { icon: ShieldCheck, title: "Careful sterility", body: "Hygiene and sterilisation steps followed for every visit." },
+  { icon: Heart, title: "Compassionate care", body: "A team that listens, explains and works at your pace." },
+  { icon: Cpu, title: "Precise planning", body: "Digital tools that support clear diagnosis and careful planning." }
 ];
 
 export function SmileHubStandard() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center w-full mt-4 sm:mt-8">
-      {/* Left side text column */}
-      <div className="lg:col-span-5 text-center lg:text-left space-y-6">
-        <div className="flex items-center gap-3 justify-center lg:justify-start">
-          <div className="h-px w-8 bg-[color:var(--accent-strong)]/30" />
-          <h3 className="text-xs uppercase tracking-[0.25em] font-bold text-[color:var(--accent-strong)]">
-            The Smile Hub Standard
-          </h3>
-        </div>
-        
-        <h4 className="font-display text-3xl sm:text-4xl font-bold text-[color:var(--ink)] leading-tight tracking-tight">
-          Redefining Clinical Excellence
-        </h4>
-        
-        <p className="text-base sm:text-lg leading-relaxed text-[color:var(--ink)]/70 font-medium">
-          Step into a practice designed entirely for your comfort and safety. 
-          By combining advanced clinical protocols with a calming, patient-first environment, 
-          we ensure every visit is transparent, safe, and completely anxiety-free.
+    <div className="grid items-center gap-10 text-left lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--accent-strong)]">The Smile Hub standard</p>
+        <h3 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-[color:var(--ink)] sm:text-4xl">What you can expect at every visit</h3>
+        <p className="mt-5 text-base leading-relaxed text-[color:var(--muted)] sm:text-lg">
+          Your comfort and safety come first. We explain each step before we begin, so you always know what is happening and why.
         </p>
-        
-        <div className="pt-2">
-          <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[color:var(--muted)]">
-            Tap or hover pillars to explore
-          </p>
-        </div>
       </div>
-
-      {/* Right side stacked cards deck column */}
-      <div className="lg:col-span-7 flex justify-center pt-4 pb-16 sm:pb-28 lg:pt-12 lg:pb-36 overflow-visible px-2 sm:px-0">
-        <DisplayCards cards={standardCards} />
-      </div>
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {standards.map(({ icon: Icon, title, body }) => (
+          <li key={title} className="rounded-[1.5rem] border border-[color:var(--line)] bg-white p-6 shadow-[0_12px_32px_rgba(23,94,146,0.06)]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eaf5fc] text-[color:var(--accent-strong)]"><Icon aria-hidden="true" className="h-5 w-5" /></span>
+            <h4 className="mt-5 text-lg font-bold text-[color:var(--ink)]">{title}</h4>
+            <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--muted)]">{body}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
-

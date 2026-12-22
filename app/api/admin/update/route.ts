@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { createHash, timingSafeEqual } from "crypto";
 
 const REPO_OWNER = "codeknox-lk";
 const REPO_NAME = "smile-hub-new";
@@ -10,9 +11,18 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { type, data, password } = body;
 
-    // PIN check
-    if (password !== "smilehub2026" && password !== "1234") {
+    const adminPin = process.env.ADMIN_PIN;
+    if (!adminPin || adminPin.length < 8) {
+      return NextResponse.json({ error: "Admin is disabled. Set ADMIN_PIN (8 characters or more) on the server." }, { status: 503 });
+    }
+    const digest = (value: unknown) => createHash("sha256").update(String(value ?? "")).digest();
+    if (!timingSafeEqual(digest(password), digest(adminPin))) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       return NextResponse.json({ error: "Invalid Admin PIN" }, { status: 401 });
+    }
+    if (type === "auth") return NextResponse.json({ success: true });
+    if ((type !== "team" && type !== "pricing") || !Array.isArray(data)) {
+      return NextResponse.json({ error: "Invalid update" }, { status: 400 });
     }
 
     const filePathRelative = type === "team" ? "data/team.ts" : "data/pricing.ts";
@@ -81,6 +91,7 @@ export const PRICING_ITEMS: PricingItem[] = ${JSON.stringify(data, null, 2)};
   specialties: string[];
   image: string;
   featured?: boolean;
+  slmcRegNo?: string;
 }
 
 export const CLINICAL_TEAM: TeamMember[] = ${JSON.stringify(data, null, 2)};

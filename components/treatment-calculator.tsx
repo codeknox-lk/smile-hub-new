@@ -147,7 +147,7 @@ export function TreatmentCalculator() {
                   {goal.estPrice}
                 </span>
                 <span className={cn(
-                  "h-4 w-4 rounded-full border flex items-center justify-center text-[10px] font-bold",
+                  "h-4 w-4 rounded-full border flex items-center justify-center text-[11px] font-bold",
                   isSelected ? "bg-[color:var(--accent-strong)] text-white border-[color:var(--accent-strong)]" : "border-white/40"
                 )}>
                   {isSelected && "✓"}
@@ -169,7 +169,7 @@ export function TreatmentCalculator() {
           className="relative z-10 bg-white text-[color:var(--ink)] border border-white rounded-3xl p-6 sm:p-8 grid gap-8 md:grid-cols-2 items-center shadow-2xl"
         >
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[color:var(--accent-strong)] block mb-1">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--accent-strong)] block mb-1">
               Estimated Investment Breakdown
             </span>
             <h4 className="font-display text-2xl font-bold text-[color:var(--ink)]">

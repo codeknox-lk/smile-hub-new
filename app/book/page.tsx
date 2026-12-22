@@ -1,11 +1,9 @@
-import { ArrowUpRight, Clock3, MessageCircleMore, Phone } from "lucide-react";
+import Link from "next/link";
 import { BookingForm } from "@/components/booking-form";
-import { ActionLink } from "@/components/action-link";
 import { BookHero } from "@/components/book-hero";
 import { SectionShell } from "@/components/section-shell";
-import { quickWhatsAppMessages, siteSettings } from "@/data/site";
+import { quickWhatsAppMessages } from "@/data/site";
 import { createMetadata } from "@/lib/seo";
-import { formatPhoneForTel } from "@/lib/utils";
 
 export const metadata = createMetadata({
   title: "Book an Appointment",
@@ -32,16 +30,19 @@ export default function BookPage() {
 
       <SectionShell
         id="booking-form"
-        eyebrow="Detailed Request"
+        eyebrow="Appointment request"
         title={
           <>
-            Prefer to submit a detailed <span className="font-serif italic font-light text-[color:var(--accent-strong)]">request?</span>
+            Choose a day that <span className="font-serif italic font-light text-[color:var(--accent-strong)]">suits you.</span>
           </>
         }
-        body="Fill out the form below with your preferred dates, and our reception team will contact you to confirm your booking."
+        body="Pick a day and time, and our reception team will confirm it with you on WhatsApp or by phone."
         className="bg-white/46"
       >
         <BookingForm />
+        <p className="mt-6 text-[color:var(--muted)]">
+          Not sure what you need? <Link href="/find-treatment" className="font-bold text-[color:var(--ink)] underline">Use the treatment finder</Link>. First visit? <Link href="/new-patient" className="font-bold text-[color:var(--ink)] underline">Fill in the new patient form</Link>. Urgent? <Link href="/emergency" className="font-bold text-[color:var(--ink)] underline">Get emergency help</Link>.
+        </p>
       </SectionShell>
     </>
   );

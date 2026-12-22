@@ -8,21 +8,21 @@ interface TreatmentsStickyStackProps {
 
 export function TreatmentsStickyStack({ treatments }: TreatmentsStickyStackProps) {
   return (
-    <section className="relative w-full bg-[color:var(--background)] pt-24 pb-12 lg:pt-40 lg:pb-16">
-      <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+    <section className="relative w-full bg-[color:var(--background)] pt-16 pb-8 lg:pt-28 lg:pb-12">
+      <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         
         {/* Intro Section - Sticky so it stays in the background as cards scroll over it */}
-        <div className="flex flex-col items-center text-center mb-16 lg:mb-32">
+        <div className="flex flex-col items-center text-center mb-12 lg:mb-20">
            <div className="flex items-center gap-3 mb-6">
              <div className="h-[2px] w-8 lg:w-12 bg-[color:var(--accent-strong)]" />
-             <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.4em] text-[color:var(--accent-strong)]">
+             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
                Clinical Excellence
              </p>
              <div className="h-[2px] w-8 lg:w-12 bg-[color:var(--accent-strong)]" />
            </div>
            <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold leading-[0.95] tracking-tight text-[color:var(--ink)] mb-6 text-balance">
              Guided Pathways <br/>
-             <span className="font-serif italic font-light text-[color:var(--accent)]">to Your Best Smile</span>
+             <span className="font-serif italic font-light text-[color:var(--accent-strong)]">to Your Best Smile</span>
            </h2>
            <p className="text-base lg:text-lg text-[color:var(--muted)] font-medium max-w-2xl">
              Experience a new standard of dental care where every procedure is mapped out with clarity, comfort, and clinical precision. Your journey to health and aesthetics starts here.
@@ -35,7 +35,7 @@ export function TreatmentsStickyStack({ treatments }: TreatmentsStickyStackProps
             return (
               <div 
                 key={treatment.slug}
-                className="sticky w-full rounded-t-[2rem] lg:rounded-t-[3rem] rounded-b-xl lg:rounded-b-3xl overflow-hidden shadow-[0_-20px_40px_rgba(0,0,0,0.1)] bg-white border-t border-x border-[color:var(--line)] group flex flex-col mb-0 top-[calc(5rem+calc(var(--index)*3.5rem))] lg:top-[calc(15vh+calc(var(--index)*4rem))] h-[72dvh] lg:h-[82vh] transform-gpu"
+                className="sticky w-full rounded-t-[1rem] lg:rounded-t-[1.25rem] rounded-b-xl lg:rounded-b-3xl overflow-hidden shadow-[0_-20px_40px_rgba(0,0,0,0.1)] bg-white border-t border-x border-[color:var(--line)] group flex flex-col mb-0 top-[calc(5rem+calc(var(--index)*2.5rem))] lg:top-[calc(8rem+calc(var(--index)*2.75rem))] h-[72dvh] lg:h-[72vh] transform-gpu"
                 style={{ 
                   '--index': index,
                 } as React.CSSProperties}
@@ -50,17 +50,17 @@ export function TreatmentsStickyStack({ treatments }: TreatmentsStickyStackProps
                      <span className="text-[color:var(--accent-strong)] font-bold font-display text-lg lg:text-2xl mr-3 lg:mr-4">
                        0{index + 1}
                      </span>
-                     <h3 className="text-[color:var(--ink)] font-bold uppercase tracking-[0.1em] lg:tracking-[0.2em] text-[10px] lg:text-sm truncate">
+                     <h3 className="text-[color:var(--ink)] font-bold uppercase tracking-[0.1em] lg:tracking-[0.2em] text-[11px] lg:text-sm truncate">
                        {treatment.category}
                      </h3>
                    </div>
 
                     <ActionLink
                       href={treatment.slug.startsWith("/") ? treatment.slug : `/treatments/${treatment.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 lg:px-5 lg:py-2 text-[10px] lg:text-xs font-bold text-[color:var(--accent-strong)] transition-all hover:bg-[color:var(--accent-strong)] hover:text-white shrink-0 group/btn"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 lg:px-5 lg:py-2 text-[11px] lg:text-xs font-bold text-[color:var(--accent-strong)] transition-all hover:bg-[color:var(--accent-strong)] hover:text-white shrink-0 group/btn"
                       eventName={`stack_card_${index + 1}_explore_click`}
                     >
-                      <span>Explore</span>
+                      <span>Explore<span className="sr-only"> {treatment.shortTitle}</span></span>
                       <ArrowRight className="h-3 w-3 text-[color:var(--accent-strong)] group-hover/btn:text-white transition-colors" />
                     </ActionLink>
                 </div>
@@ -68,6 +68,8 @@ export function TreatmentsStickyStack({ treatments }: TreatmentsStickyStackProps
                 {/* The Full Bleed Image Body */}
                 <div className="relative w-full flex-grow flex flex-col justify-start overflow-hidden">
                    <img 
+                     loading="lazy"
+                     decoding="async"
                      src={treatment.image} 
                      alt={treatment.shortTitle}
                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105" 
@@ -77,11 +79,11 @@ export function TreatmentsStickyStack({ treatments }: TreatmentsStickyStackProps
                    
                    {/* Content */}
                    <div className="relative z-20 px-5 lg:px-12 pt-12 sm:pt-20 lg:pt-28 pb-8 flex flex-col items-start w-full transform transition-transform duration-700 lg:group-hover:translate-y-1">
-                     <h3 className="font-display text-2xl sm:text-4xl lg:text-6xl font-extrabold text-white/70 leading-tight tracking-tight max-w-[100%] lg:max-w-[90%]">
+                     <h3 className="font-display text-2xl sm:text-4xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight max-w-[100%] lg:max-w-[90%]">
                        {treatment.shortTitle}
                      </h3>
                      
-                     <p className="mt-4 lg:mt-6 text-sm sm:text-base lg:text-xl leading-relaxed text-white/90 max-w-2xl line-clamp-2 sm:line-clamp-none font-medium">
+                     <p className="mt-4 lg:mt-6 text-sm sm:text-base lg:text-xl leading-relaxed text-white/90 max-w-2xl font-medium">
                        {treatment.summary}
                      </p>
                      

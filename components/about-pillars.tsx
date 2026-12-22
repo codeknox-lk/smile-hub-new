@@ -17,19 +17,19 @@ const defaultPillars: Pillar[] = [
     title: "Clear explanations",
     body: "Patients should understand what is happening, why it matters, and what comes next.",
     icon: Stethoscope,
-    image: "/images/about-hero-doctor.png"
+    image: "/images/clinic-reception.webp"
   },
   {
     title: "Comfort-first care",
     body: "The whole visit should feel calmer and more supportive than a typical clinic experience.",
     icon: HeartHandshake,
-    image: "/images/clinic-1.png"
+    image: "/images/clinic-lounge.webp"
   },
   {
     title: "Modern presentation",
     body: "A premium environment, clean digital flow, and a more polished patient journey.",
     icon: Sparkles,
-    image: "/images/hero-premium-bg.png"
+    image: "/images/clinic-signature.webp"
   }
 ];
 
@@ -43,11 +43,11 @@ export function AboutPillars({ eyebrow, title }: AboutPillarsProps) {
 
   return (
     <section className="relative w-full py-16 md:py-24 lg:py-32 bg-[color:var(--surface)] overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
 
         {/* Header */}
         <div className="mb-10 lg:mb-24 max-w-3xl">
-          <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--accent-strong)]">
             {eyebrow}
           </p>
           <h2 className="mt-4 sm:mt-6 font-display text-3xl sm:text-4xl lg:text-6xl font-semibold leading-[1.05] tracking-tight text-[color:var(--ink)] text-balance">
@@ -105,7 +105,7 @@ export function AboutPillars({ eyebrow, title }: AboutPillarsProps) {
                         </p>
                         {/* Nested image on mobile/tablet viewports */}
                         <div className="mt-4 pl-0 sm:pl-16 lg:hidden w-full max-w-md">
-                          <img 
+                          <img loading="lazy" decoding="async" 
                             src={pillar.image} 
                             alt={pillar.title} 
                             className="w-full h-48 sm:h-64 object-cover rounded-2xl shadow-md saturate-[0.95]"
@@ -139,7 +139,7 @@ export function AboutPillars({ eyebrow, title }: AboutPillarsProps) {
                 transition={{ duration: 0.4, ease: "easeInOut" }}
                 className="absolute inset-0 w-full h-full"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={defaultPillars[activeIndex].image}
                   alt={defaultPillars[activeIndex].title}
                   className="w-full h-full object-cover saturate-[0.95]"

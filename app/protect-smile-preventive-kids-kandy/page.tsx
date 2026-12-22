@@ -19,8 +19,8 @@ import { quickWhatsAppMessages } from "@/data/site";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Preventive & Kids Dentistry | Smile Hub Kandy",
-  description: "From childhood's first tooth to comprehensive adult maintenance. Gentle, anxiety-free preventive and pediatric care in Kandy.",
+  title: "Preventive & Kids Dentistry in Kandy",
+  description: "From childhood's first tooth to comprehensive adult maintenance. Gentle preventive and pediatric care in Kandy.",
   path: "/protect-smile-preventive-kids-kandy"
 });
 
@@ -58,7 +58,7 @@ export default function ProtectAndSmilePage() {
         primaryLabel="Chat on WhatsApp"
         secondaryHref="/book"
         secondaryLabel="Book a consultation"
-        heroImage="/images/treatments/preventive.png"
+        heroImage="/images/treatments/preventive.webp"
         heroImageAlt="Family Preventive & Pediatric Care"
       />
 
@@ -213,44 +213,44 @@ export default function ProtectAndSmilePage() {
       {/* The Smile Hub Advantage Section */}
       <SectionShell
         eyebrow="Sanctuary Standard"
-        title="Tranquil, modern check-ups tailored to your family."
+        title="Tranquil, modern checkups tailored to your family."
         body="Experience a new standard of preventive dental visits designed around calm interaction and absolute comfort."
         className="bg-white"
         align="center"
       >
         <div className="grid gap-6 md:grid-cols-3 mt-12">
           
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Comfort-First Philosophy</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Comfort-First Philosophy</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                 Our space is designed specifically to help families completely unwind and feel safe, ensuring checkups are a positive milestone.
               </p>
             </div>
           </article>
 
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Evidence-Based Diagnostics</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Evidence-Based Diagnostics</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                 We combine the highest clinical protocols with low-radiation digital radiography for transparent diagnostics and precise findings.
               </p>
             </div>
           </article>
 
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Luminous Smile Coaching</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Luminous Smile Coaching</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                 We provide custom health coaching and tailormade cleaning methods so your family maintains strong, protected smiles at home.
               </p>
             </div>
@@ -261,16 +261,16 @@ export default function ProtectAndSmilePage() {
 
       {/* Before & After Section */}
       <SectionShell
-        eyebrow="Real Results"
+        eyebrow="What treatment can change"
         title={
           <span>
             Transformative dental care <br className="hidden sm:block" />
-            <span className="font-serif italic font-light text-[color:var(--accent)]">
+            <span className="font-serif italic font-light text-[color:var(--accent-strong)]">
               that speaks for itself.
             </span>
           </span>
         }
-        body="See how early preventive care and professional scaling maintains a flawless, healthy smile over time."
+        body="See how early preventive care and professional scaling help maintain a healthy smile over time."
         align="center"
         className="bg-[color:var(--background)]"
       >
@@ -305,16 +305,16 @@ export default function ProtectAndSmilePage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <ActionLink 
                 href="/book"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[color:var(--accent)] text-white px-10 py-5 rounded-full font-bold tracking-wide transition-transform hover:scale-105 shadow-[0_0_30px_rgba(23,94,146,0.3)]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[color:var(--accent)] text-[color:var(--ink)] px-10 py-5 rounded-full whitespace-nowrap font-bold tracking-wide transition-transform hover:scale-105 shadow-[0_0_30px_rgba(23,94,146,0.3)]"
                 eventName="preventive_page_book_click"
               >
-                <CalendarDays className="h-5 w-5 text-white" />
+                <CalendarDays className="h-5 w-5" />
                 Book Your Family’s Visit
               </ActionLink>
               <ActionLink 
                 href={quickWhatsAppMessages.general} 
                 external
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 text-white border border-white/20 px-10 py-5 rounded-full font-bold tracking-wide transition-colors hover:bg-white/20"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 text-white border border-white/20 px-10 py-5 rounded-full whitespace-nowrap font-bold tracking-wide transition-colors hover:bg-white/20"
               >
                 <MessageCircle className="h-5 w-5 text-[#25d366]" />
                 Ask via WhatsApp

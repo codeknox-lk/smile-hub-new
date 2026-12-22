@@ -9,7 +9,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/faq",
     "/gallery",
-    "/treatments"
+    "/treatments",
+    "/pricing",
+    "/team",
+    "/ask",
+    "/patient-info",
+    "/emergency",
+    "/find-treatment",
+    "/online-consultation",
+    "/new-patient",
+    "/patients",
+    "/care-guides",
+    "/visit",
+    "/packages",
+    "/languages",
+    "/privacy",
+    "/terms",
+    "/refund-policy",
+    "/disclaimer"
   ];
 
   return [

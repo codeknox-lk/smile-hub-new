@@ -18,8 +18,8 @@ import { quickWhatsAppMessages } from "@/data/site";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Dental Implants, Root Canals & Oral Surgery | Smile Hub Kandy",
-  description: "Advanced implants, pain-free root canals, and expert oral surgery designed to rebuild your smile with uncompromising precision in Kandy.",
+  title: "Dental Implants & Root Canals in Kandy",
+  description: "Dental implants, root canal treatment, crowns and oral surgery at Smile Hub on Peradeniya Road, Kandy. Clear options and written estimates.",
   path: "/restore-implants-surgery-kandy"
 });
 
@@ -37,12 +37,12 @@ export default function RestoreAndSmilePage() {
             </span>
           </span>
         }
-        body="When dental function is compromised, true restoration requires both structural integrity and flawless aesthetics. Whether you require a single precise implant, a pain-free root canal, or expert oral surgery, our approach seamlessly blends advanced technology with a tranquil, comfortable environment."
+        body="When dental function is compromised, true restoration needs both strength and a natural look. Whether you require a single precise implant, a gentle root canal, or expert oral surgery, our approach seamlessly blends advanced technology with a tranquil, comfortable environment."
         primaryHref={quickWhatsAppMessages.general}
         primaryLabel="Chat on WhatsApp"
         secondaryHref="/book"
         secondaryLabel="Book a consultation"
-        heroImage="/images/treatments/restorative.png"
+        heroImage="/images/treatments/restorative.webp"
         heroImageAlt="Smile Restoration Care"
       />
 
@@ -50,7 +50,7 @@ export default function RestoreAndSmilePage() {
       <SectionShell
         eyebrow="Clinical Philosophy"
         title="We do not just repair teeth; we define your perfect smile."
-        body="Every procedure in our Restorative suite is mapped out to deliver permanent, natural-looking results with minimal discomfort and absolute transparency."
+        body="Every procedure in our Restorative suite is mapped out around long-lasting, natural-looking results, your comfort and clear explanations."
         align="center"
         className="bg-white/46"
       >
@@ -78,7 +78,7 @@ export default function RestoreAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     3D Guided Implantology
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     We utilize state-of-the-art CBCT imaging and 3D intraoral scanning to map your jaw structure, ensuring exact placement and exceptional longevity for your implants.
                   </p>
                 </div>
@@ -88,7 +88,7 @@ export default function RestoreAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Bespoke Crowns & Bridges
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Custom-milled prosthetics engineered to perfectly match the shade, translucency, and shape of your natural teeth.
                   </p>
                 </div>
@@ -98,8 +98,8 @@ export default function RestoreAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Full Arch Restoration
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
-                    Comprehensive implant-supported solutions that permanently restore your ability to eat, speak, and smile with absolute confidence.
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
+                    Comprehensive implant-supported solutions that help restore your ability to eat, speak, and smile with absolute confidence.
                   </p>
                 </div>
               </div>
@@ -125,10 +125,10 @@ export default function RestoreAndSmilePage() {
                 <div>
                   <h3 className="font-bold text-sm text-[color:var(--ink)] flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
-                    Pain-Free Root Canals
+                    Gentle Root Canals
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
-                    Expert endodontic care designed to save your natural tooth, utilizing advanced anesthetic techniques to ensure you remain completely comfortable.
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
+                    Expert endodontic care designed to save your natural tooth, utilizing advanced anesthetic techniques to keep you as comfortable as possible.
                   </p>
                 </div>
 
@@ -137,7 +137,7 @@ export default function RestoreAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Biomimetic Restorations
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     High-quality, tooth-colored composite fillings that bond seamlessly with your enamel, replacing outdated silver amalgams.
                   </p>
                 </div>
@@ -147,7 +147,7 @@ export default function RestoreAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Inlays & Onlays
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Conservative, precision-crafted porcelain restorations for teeth that require more support than a standard filling but do not need a full crown.
                   </p>
                 </div>
@@ -176,7 +176,7 @@ export default function RestoreAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Gentle Extractions & Wisdom Teeth
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Complex extractions performed with exceptional care and precision in our curated, sanctuary-like clinical space.
                   </p>
                 </div>
@@ -186,7 +186,7 @@ export default function RestoreAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Advanced Periodontal Therapy
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Targeted treatments to arrest gum disease, restore tissue health, and establish a strong, disease-free foundation for your teeth.
                   </p>
                 </div>
@@ -196,7 +196,7 @@ export default function RestoreAndSmilePage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent-strong)]" />
                     Post-Surgical Healing Protocols
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                     Comprehensive aftercare guidance to ensure a swift, comfortable, and predictable recovery.
                   </p>
                 </div>
@@ -217,38 +217,38 @@ export default function RestoreAndSmilePage() {
       >
         <div className="grid gap-6 md:grid-cols-3 mt-12">
           
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Defining, Not Just Designing</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Defining, Not Just Designing</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
                 Every restorative treatment plan is meticulously crafted to define the ideal proportions of your unique face, respecting natural oral anatomy.
               </p>
             </div>
           </article>
 
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Uncompromising Comfort</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
-                Complex procedures are delivered in a space thoughtfully designed for your relaxation and peace of mind, with absolute comfort at every step.
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Uncompromising Comfort</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
+                Complex procedures are delivered in a space thoughtfully designed for your relaxation and peace of mind, with your comfort considered at every step.
               </p>
             </div>
           </article>
 
-          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col justify-between">
+          <article className="surface-card p-8 rounded-[2rem] border border-[color:var(--line)] bg-slate-50 flex flex-col">
             <div className="h-10 w-10 rounded-xl bg-[color:var(--accent)]/10 text-[color:var(--accent-strong)] flex items-center justify-center mb-6">
               <Award className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="font-bold text-lg text-[color:var(--ink)]">Enduring Quality</h4>
-              <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)] font-medium">
-                We utilize only premium, biocompatible materials meant to withstand the test of time, giving you permanent confidence.
+              <h3 className="font-bold text-lg text-[color:var(--ink)]">Enduring Quality</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted)] font-medium">
+                We utilize only premium, biocompatible materials meant to withstand the test of time, for lasting confidence.
               </p>
             </div>
           </article>
@@ -258,11 +258,11 @@ export default function RestoreAndSmilePage() {
 
       {/* Before & After Section */}
       <SectionShell
-        eyebrow="Real Results"
+        eyebrow="What treatment can change"
         title={
           <span>
             Transformative dental care <br className="hidden sm:block" />
-            <span className="font-serif italic font-light text-[color:var(--accent)]">
+            <span className="font-serif italic font-light text-[color:var(--accent-strong)]">
               that speaks for itself.
             </span>
           </span>
@@ -286,7 +286,7 @@ export default function RestoreAndSmilePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05)_0%,transparent_70%)]" />
         <div className="relative mx-auto max-w-5xl px-6 sm:px-8 lg:px-12 text-center">
           
-          <p className="text-xs uppercase tracking-[0.3em] font-bold text-[color:var(--accent-light)] mb-6">
+          <p className="text-xs uppercase tracking-[0.22em] font-bold text-[color:var(--accent-light)] mb-6">
             Begin Your Journey
           </p>
           <h2 className="text-balance font-display text-4xl sm:text-6xl font-semibold leading-[1.05] text-white tracking-tight">
@@ -300,10 +300,10 @@ export default function RestoreAndSmilePage() {
           <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center items-center">
             <ActionLink
               href="/book"
-              className="inline-flex items-center gap-3 bg-[color:var(--accent)] hover:brightness-110 text-white px-8 py-4 rounded-2xl font-bold tracking-wide transition-all shadow-lg shadow-[color:var(--accent)]/20"
+              className="inline-flex items-center gap-3 bg-[color:var(--accent)] hover:brightness-110 text-[color:var(--ink)] px-8 py-4 rounded-2xl font-bold tracking-wide transition-all shadow-lg shadow-[color:var(--accent)]/20"
               eventName="restore_page_book_click"
             >
-              <CalendarDays className="h-5 w-5 text-white" />
+              <CalendarDays className="h-5 w-5" />
               Schedule Your Restorative Consultation
             </ActionLink>
             

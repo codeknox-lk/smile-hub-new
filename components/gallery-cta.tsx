@@ -6,8 +6,8 @@ export function GalleryCta() {
     <section className="relative overflow-hidden py-20 lg:py-40 flex items-center justify-center min-h-[50vh]">
       {/* Background Image & Overlays */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src="/images/hero-premium-bg.png" 
+        <img loading="lazy" decoding="async" 
+          src="/images/hero-premium-bg.webp" 
           alt="Smile Hub Ambient" 
           className="absolute inset-0 w-full h-full object-cover saturate-50"
         />
@@ -17,7 +17,7 @@ export function GalleryCta() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-3xl px-6 text-center text-white">
-        <p className="text-sm font-bold uppercase tracking-[0.3em] text-[color:var(--accent)] drop-shadow-sm">
+        <p className="text-sm font-bold uppercase tracking-[0.22em] text-[color:var(--accent)] drop-shadow-sm">
           Visit Us
         </p>
         <h2 className="mt-6 font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.1] tracking-tight">

@@ -27,13 +27,14 @@ const fallbackSnapshot: ReviewSnapshot = {
   lastUpdated: new Date().toISOString(),
   source: "fallback",
   featuredReviews: [
+    // A short extract in the reviewer's own words. Never reword a review.
     {
       author: "Upekha Atupola",
-      authorMeta: "Local Guide",
+      authorMeta: "Google review",
       rating: 5,
       relativeTime: "",
       text:
-        "We recently booked an appointment and were blown away by how smoothly everything ran. The explanations were clear, the care felt premium, and the visit was genuinely comfortable from start to finish.",
+        "Dr. Lakmina took the time to explain everything in detail…",
       sourceUrl:
         "https://www.google.com/maps/search/?api=1&query=Smile%20Hub%20Premium%20Dental%20Care%2C%20Kandy"
     }

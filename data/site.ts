@@ -62,15 +62,6 @@ export type GalleryItem = {
   focus?: string;
 };
 
-export type FeaturedReview = {
-  reviewerName: string;
-  rating: number;
-  quote: string;
-  sourceUrl: string;
-  sourceType: "google";
-  approved: boolean;
-};
-
 /**
  * The one place for opening times: booking days, "open now" and Google's data all use this.
  * Days: 0 = Sunday to 6 = Saturday. Hours use the 24-hour clock. Update serviceHours below to match.
@@ -340,19 +331,6 @@ export const galleryItems: GalleryItem[] = [
     category: "Details",
     description: "Defining the Perfect Smile. Precisely. The words that greet you while you wait.",
     image: "/images/clinic-signature.webp"
-  }
-];
-
-export const featuredReviews: FeaturedReview[] = [
-  {
-    reviewerName: "Upekha Atupola",
-    rating: 5,
-    quote:
-      "Everything ran smoothly and on time, and the explanations made the entire visit feel comfortable and reassuring.",
-    sourceUrl:
-      "https://www.google.com/maps/search/?api=1&query=Smile%20Hub%20Premium%20Dental%20Care%2C%20Kandy",
-    sourceType: "google",
-    approved: true
   }
 ];
 
